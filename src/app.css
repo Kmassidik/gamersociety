@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+:root {
+	--font-geist: 'Geist', system-ui, -apple-system, sans-serif;
+	--font-geist-mono: 'Geist Mono', ui-monospace, monospace;
+	--trv-blue: #0194f3;
+	--trv-blue-dark: #007ce8;
+	--trv-blue-soft: #ecf8ff;
+	--trv-orange: #ff5e1f;
+	--trv-navy: #1b2a4a;
+}
+
+@layer base {
+	body {
+		font-family: var(--font-geist);
+		background-color: #ffffff;
+		color: #0f172a;
+	}
+	:focus-visible {
+		outline: 2px solid var(--trv-blue);
+		outline-offset: 2px;
+	}
+}
+
+.font-mono {
+	font-family: var(--font-geist-mono);
+}
