@@ -1,9 +1,21 @@
 <script lang="ts">
 	import '../app.css';
 	import { invalidateAll } from '$app/navigation';
+	import { page } from '$app/state';
+	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
 
-	let { data, children }: { data: LayoutData; children: any } = $props();
+	let { data, children }: { data: LayoutData; children: Snippet } = $props();
+
+	const navItems = [
+		{ href: '/', label: 'Top Up', match: (p: string) => p === '/' || p.startsWith('/topup') },
+		{ href: '/ppob', label: 'PPOB', match: (p: string) => p.startsWith('/ppob') },
+		{ href: '/hall', label: 'Hall', match: (p: string) => p.startsWith('/hall') },
+		{ href: '/meta', label: 'Meta', match: (p: string) => p.startsWith('/meta') },
+		{ href: '/affiliate', label: 'Affiliate', match: (p: string) => p.startsWith('/affiliate') },
+		{ href: '/creator/commissions', label: 'Kreator', match: (p: string) => p.startsWith('/creator') },
+		{ href: '/search', label: 'Cari', match: (p: string) => p.startsWith('/search') }
+	];
 
 	async function switchRole(e: Event) {
 		const role = (e.currentTarget as HTMLSelectElement).value;
@@ -17,21 +29,26 @@
 </script>
 
 <div class="min-h-screen flex flex-col bg-white text-slate-900">
-	<header class="h-16 border-b border-slate-200/80 px-5 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-md z-40">
-		<div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4">
+	<header class="border-b border-slate-200/80 sticky top-0 bg-white/95 backdrop-blur-md z-40">
+		<div class="h-16 px-5 max-w-6xl w-full mx-auto flex items-center justify-between gap-4">
 			<a href="/" class="flex items-center gap-2.5 shrink-0">
 				<span class="w-8 h-8 rounded-lg bg-[#0194F3] text-white font-bold text-base flex items-center justify-center shadow-xs">G</span>
 				<span class="font-bold text-base tracking-tight text-slate-900">gamersociety<span class="text-[#0194F3]">.id</span></span>
 			</a>
 
-			<nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600">
-				<a href="/" class="hover:text-[#0194F3] transition">Top Up</a>
-				<a href="/ppob" class="hover:text-[#0194F3] transition">PPOB</a>
-				<a href="/hall" class="hover:text-[#0194F3] transition">Hall</a>
-				<a href="/meta" class="hover:text-[#0194F3] transition">Meta</a>
-				<a href="/affiliate" class="hover:text-[#0194F3] transition">Affiliate</a>
-				<a href="/creator/commissions" class="hover:text-[#0194F3] transition">Kreator</a>
-				<a href="/search" class="hover:text-[#0194F3] transition">Cari</a>
+			<nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 text-xs font-semibold">
+				{#each navItems as item}
+					{@const active = item.match(page.url.pathname)}
+					<a
+						href={item.href}
+						aria-current={active ? 'page' : undefined}
+						class="px-3 py-1.5 rounded-full transition {active
+							? 'bg-[#ECF8FF] text-[#0194F3]'
+							: 'text-slate-600 hover:text-[#0194F3] hover:bg-slate-50'}"
+					>
+						{item.label}
+					</a>
+				{/each}
 			</nav>
 
 			<div class="flex items-center gap-2 text-xs">
@@ -51,6 +68,21 @@
 				<a href="/admin" class="px-3.5 py-1.5 rounded-full bg-[#0194F3] hover:bg-[#007CE8] text-white font-semibold transition">Admin</a>
 			</div>
 		</div>
+
+		<nav aria-label="Navigasi mobile" class="md:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 text-[11px] font-semibold">
+			{#each navItems as item}
+				{@const active = item.match(page.url.pathname)}
+				<a
+					href={item.href}
+					aria-current={active ? 'page' : undefined}
+					class="px-3 py-1 rounded-full shrink-0 transition {active
+						? 'bg-[#0194F3] text-white'
+						: 'bg-slate-100 text-slate-600 hover:text-[#0194F3]'}"
+				>
+					{item.label}
+				</a>
+			{/each}
+		</nav>
 	</header>
 
 	<div class="flex-1">
