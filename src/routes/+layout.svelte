@@ -105,9 +105,9 @@
 				<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0">
 					<img src="/assets/logo-mark.webp" alt="Gamer Society" class="w-full h-full object-contain" />
 				</span>
-				<span class="hidden sm:flex flex-col leading-[1.05] font-extrabold tracking-tight">
-					<span class="text-[15px] text-white">Gamer</span>
-					<span class="text-[15px] text-[#03E2FB]">Society</span>
+				<span class="hidden sm:flex flex-col leading-[1.02] font-extrabold" style="font-family: var(--font-heading);">
+					<span class="text-[18px] tracking-[0.08em] text-white">Gamer</span>
+					<span class="text-[18px] tracking-[0.04em] text-[#03E2FB]">Society</span>
 				</span>
 			</a>
 
@@ -176,9 +176,9 @@
 						<span class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs shrink-0">
 							<img src="/assets/logo-mark.webp" alt="Gamer Society" loading="lazy" class="w-full h-full object-contain" />
 						</span>
-						<span class="flex flex-col leading-[1.05] font-extrabold tracking-tight">
-							<span class="text-sm text-white">Gamer</span>
-							<span class="text-sm text-[#03E2FB]">Society</span>
+						<span class="flex flex-col leading-[1.02] font-extrabold" style="font-family: var(--font-heading);">
+							<span class="text-base tracking-[0.08em] text-white">Gamer</span>
+							<span class="text-base tracking-[0.04em] text-[#03E2FB]">Society</span>
 						</span>
 					</a>
 					<div class="text-slate-400">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
