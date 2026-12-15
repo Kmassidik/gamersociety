@@ -250,7 +250,7 @@
 			type="button"
 			aria-label="GamerSociety AI Chat (Coming Soon)"
 			onclick={() => (aiChatOpen = !aiChatOpen)}
-			class="relative flex items-center gap-2 pl-3.5 pr-4 py-3 rounded-full bg-gradient-to-r from-[#0E56E8] to-[#0184F3] hover:from-[#0B47C2] hover:to-[#0070D2] text-white shadow-lg cursor-pointer transition"
+			class="animate-float relative flex items-center gap-2 pl-3.5 pr-4 py-3 rounded-full bg-gradient-to-r from-[#0E56E8] to-[#0184F3] hover:from-[#0B47C2] hover:to-[#0070D2] text-white shadow-xl cursor-pointer transition"
 		>
 			<span class="text-base leading-none">✦</span>
 			<span class="text-xs font-extrabold tracking-tight">AI Chat</span>

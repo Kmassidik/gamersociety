@@ -8,6 +8,19 @@
 	display: none;
 }
 
+@keyframes gs-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-6px);
+	}
+}
+.animate-float {
+	animation: gs-float 2.8s ease-in-out infinite;
+}
+
 :root {
 	--font-geist: 'Geist', system-ui, -apple-system, sans-serif;
 	--font-geist-mono: 'Geist Mono', ui-monospace, monospace;
