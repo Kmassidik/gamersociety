@@ -101,11 +101,9 @@
 
 		<!-- Main Blibli-style search bar row -->
 		<div class="relative z-10 max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
-			<a href="/" class="flex items-center gap-2 shrink-0">
-				<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs shrink-0">
-					<img src="/assets/logo-mark.webp" alt="GamerSociety" class="w-full h-full object-contain" />
-				</span>
-				<span class="font-extrabold text-lg tracking-tight text-white hidden sm:inline">GamerSociety<span class="text-[#03E2FB]">.id</span></span>
+			<a href="/" class="flex items-center shrink-0 rounded-xl bg-white px-2.5 py-1.5 shadow-sm hover:opacity-95 transition">
+				<img src="/assets/logo-header.webp" alt="GamerSociety.id" class="h-8 w-auto object-contain hidden sm:block" />
+				<img src="/assets/logo-mark.webp" alt="GamerSociety.id" class="h-8 w-8 object-contain sm:hidden" />
 			</a>
 
 			<form onsubmit={submitHeaderSearch} class="flex-1 flex items-center bg-white rounded-full p-1 pl-4 shadow-xs">
