@@ -4,8 +4,9 @@
 	import { navigating, page } from '$app/state';
 	import AiChatWidget from '$lib/components/AiChatWidget.svelte';
 	import type { Snippet } from 'svelte';
+	import type { LayoutData } from './$types';
 
-	let { children }: { children: Snippet } = $props();
+	let { data, children }: { data: LayoutData; children: Snippet } = $props();
 	let headerQuery = $state('');
 
 	const navItems = [
@@ -131,8 +132,20 @@
 			</form>
 
 			<div class="flex items-center gap-2 shrink-0 text-xs">
-				<a href="/settings" class="px-4 py-1.5 rounded-full border border-white/80 text-white font-bold hover:bg-white/15 transition hidden sm:inline">Akun</a>
-				<a href="/admin" class="px-4 py-1.5 rounded-full bg-white text-[#0184F3] font-bold hover:bg-blue-50 transition shadow-xs">Admin</a>
+				{#if data.user}
+					<a href="/settings" class="px-3.5 py-1.5 rounded-full border border-white/60 text-white font-bold hover:bg-white/10 transition hidden sm:inline">
+						{data.user.name}
+					</a>
+					<form method="POST" action="/auth/logout">
+						<button type="submit" class="px-4 py-1.5 rounded-full bg-white text-[#01204F] font-bold hover:bg-blue-50 transition shadow-xs cursor-pointer">
+							Keluar
+						</button>
+					</form>
+				{:else}
+					<a href="/login" class="px-5 py-1.5 rounded-full bg-white text-[#01204F] font-extrabold hover:bg-blue-50 transition shadow-xs">
+						Masuk
+					</a>
+				{/if}
 			</div>
 		</div>
 
@@ -188,7 +201,6 @@
 					<a href="/hall" class="hover:text-white">Hall Komunitas</a>
 					<a href="/meta/leaderboard" class="hover:text-white">Leaderboard</a>
 					<a href="/creator/pro" class="hover:text-white">Kreator Pro</a>
-					<a href="/admin" class="hover:text-white">Admin Ops</a>
 				</div>
 			</div>
 			<div class="pt-5 border-t border-white/10 flex flex-wrap items-center gap-2">

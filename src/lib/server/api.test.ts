@@ -31,10 +31,14 @@ describe('HTTP API Route Handlers', () => {
 		const json = (await okRes.json()) as { order: { id: string; status: string } };
 		expect(json.order.status).toBe('pending');
 
-		// Settle via POST /api/webhooks/xendit
+		// Settle via POST /api/webhooks/xendit (passing x-callback-token if configured)
+		const whHeaders: Record<string, string> = { 'Content-Type': 'application/json' };
+		if (process.env.XENDIT_WEBHOOK_TOKEN) {
+			whHeaders['x-callback-token'] = process.env.XENDIT_WEBHOOK_TOKEN;
+		}
 		const whReq = new Request('http://localhost:3000/api/webhooks/xendit', {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
+			headers: whHeaders,
 			body: JSON.stringify({ external_id: json.order.id, status: 'PAID' })
 		});
 		const whRes = await xenditWebhookPost({ request: whReq } as never);

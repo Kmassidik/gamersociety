@@ -15,6 +15,7 @@
 </script>
 
 <span
+	role="group"
 	class="relative inline-flex items-center"
 	onmouseenter={() => (open = true)}
 	onmouseleave={() => (open = false)}
