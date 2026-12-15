@@ -166,14 +166,11 @@
 	<footer class="bg-[#01204F] text-slate-300 py-10 px-6 text-xs mt-12">
 		<div class="max-w-6xl mx-auto space-y-6">
 			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-				<div class="flex items-center gap-3">
-					<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-						<img src="/assets/logo-mark.webp" alt="GamerSociety" loading="lazy" class="w-full h-full object-contain" />
-					</span>
-					<div>
-						<div class="font-bold text-base text-white">GamerSociety<span class="text-[#03E2FB]">.id</span></div>
-						<div class="text-slate-400 mt-0.5">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
-					</div>
+				<div class="space-y-2">
+					<a href="/" class="inline-flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-xs">
+						<img src="/assets/logo-header.webp" alt="Gamer Society" loading="lazy" class="h-7 w-auto object-contain" />
+					</a>
+					<div class="text-slate-400">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
 				</div>
 				<div class="flex flex-wrap gap-5">
 					<a href="/ppob" class="hover:text-white">PPOB</a>
