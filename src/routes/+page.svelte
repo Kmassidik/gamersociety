@@ -17,7 +17,7 @@
 			badge: 'PROMO SPESIAL · HEMATDIGITAL',
 			title: 'Diskon 15% Semua Game & PPOB',
 			sub: 'Bayar via Xendit QRIS 0.7%, E-Wallet, atau Virtual Account. Proses otomatis < 30 detik.',
-			img: '/assets/hero-esports.jpg',
+			img: '/assets/hero-discount.webp',
 			cta: 'Pakai HEMATDIGITAL',
 			action: 'promo' as const
 		},
@@ -25,7 +25,7 @@
 			badge: 'MOBILE LEGENDS · TERLARIS',
 			title: 'Weekly Diamond Pass & 86–2195 Diamonds',
 			sub: 'Top up resmi Moonton 24/7. Harga transparan tanpa biaya tersembunyi.',
-			img: '/assets/mlbb.jpg',
+			img: '/assets/hero-mlbb.webp',
 			cta: 'Top Up MLBB',
 			href: '/topup/mobile-legends'
 		},
@@ -127,7 +127,7 @@
 	<section class="relative">
 		<div class="relative rounded-2xl overflow-hidden h-52 sm:h-72 bg-[#0047B3] shadow-md border border-slate-200/80">
 			<LazyImage src={slide.img} alt={slide.title} eager class="absolute inset-0 w-full h-full" />
-			<div class="absolute inset-0 bg-gradient-to-r from-[#003E9E]/92 via-[#0066E5]/75 to-transparent"></div>
+			<div class="absolute inset-0 bg-gradient-to-r from-[#003E9E]/75 via-[#0066E5]/35 to-transparent"></div>
 			<div class="relative z-10 h-full p-6 sm:p-10 flex flex-col justify-between text-white max-w-2xl">
 				<span class="w-fit px-3 py-1 rounded-full bg-white text-[#0066E5] text-[11px] font-extrabold tracking-wide shadow-xs">
 					{slide.badge}
@@ -238,14 +238,14 @@
 		<button
 			type="button"
 			onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
-			class="lg:col-span-7 rounded-2xl bg-gradient-to-r from-[#0055D4] via-[#0184F3] to-[#0055D4] p-6 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center justify-between gap-4 border border-blue-400/30"
+			class="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-36 p-6 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center border border-blue-400/30 group"
 		>
-			<div class="space-y-1.5">
-				<span class="inline-block px-2.5 py-0.5 rounded bg-[#FFB800] text-slate-900 text-[10px] font-extrabold uppercase">Tengah Bulan Cuan</span>
-				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">DISKON 15% TOP UP &amp; PPOB</h2>
-				<p class="text-xs text-blue-100">Pakai kode <strong class="font-mono text-white">HEMATDIGITAL</strong> · Ekstra Hemat s.d Rp 25.000</p>
+			<LazyImage src="/assets/promo-cuan.webp" alt="Tengah Bulan Cuan" class="absolute inset-0 w-full h-full group-hover:scale-[1.02] transition duration-500" />
+			<div class="relative z-10 space-y-1.5 max-w-[65%]">
+				<span class="inline-block px-2.5 py-0.5 rounded bg-[#FFB800] text-slate-900 text-[10px] font-extrabold uppercase shadow-xs">Tengah Bulan Cuan</span>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight drop-shadow-xs">DISKON 15% TOP UP &amp; PPOB</h2>
+				<p class="text-xs text-blue-50">Pakai kode <strong class="font-mono text-white">HEMATDIGITAL</strong> · Ekstra Hemat s.d Rp 25.000</p>
 			</div>
-			<img src="/assets/icons/diamond-gem.webp" alt="Promo" loading="lazy" decoding="async" class="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0" />
 		</button>
 
 		<button
