@@ -2,6 +2,13 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { dirname, resolve } from 'node:path';
 import { hashPin } from './crypto';
 import type { PaymentMethod } from './fees';
+import {
+	buildExtraMetas,
+	buildExtraOrders,
+	buildExtraProducts,
+	buildExtraPromos,
+	buildExtraThreads
+} from './seedCatalog';
 
 export type OrderStatus = 'pending' | 'paid' | 'processing' | 'success' | 'failed' | 'refunded';
 
@@ -257,10 +264,12 @@ function createSeedDatabase(): JsonDatabase {
 			{ id: 'prod_ff_140', kind: 'topup', gameSlug: 'free-fire', gameName: 'Free Fire', requiresZone: false, providerId: 'prov_manual', providerSku: 'FF-140', name: '140 Diamonds', category: 'Top Up Game', basePrice: 18000, markup: 1500, saveBadge: 'Instan', ratingLabel: '9.8/10 · 950 orders', img: '/assets/free-fire.jpg', active: true },
 			{ id: 'prod_ppob_pln50', kind: 'ppob', providerId: 'prov_manual', providerSku: 'PLN-50', name: 'Token Listrik PLN 50rb', category: 'Token & Tagihan', basePrice: 50500, markup: 1500, saveBadge: '24/7', ratingLabel: '9.9/10 · 890 orders', img: '/assets/ppob-pln.png', active: true },
 			{ id: 'prod_ppob_dana50', kind: 'ppob', providerId: 'prov_manual', providerSku: 'DANA-50', name: 'Saldo DANA Rp 50.000', category: 'E-Wallet', basePrice: 50500, markup: 1500, saveBadge: 'Instan', ratingLabel: '9.8/10 · 1.7k orders', img: '/assets/ppob-dana.png', active: true },
-			{ id: 'prod_ppob_tsel50', kind: 'ppob', providerId: 'prov_manual', providerSku: 'TSEL-50', name: 'Pulsa Telkomsel 50rb', category: 'Pulsa & Data', basePrice: 50000, markup: 1500, saveBadge: 'Instan', ratingLabel: '9.7/10 · 640 orders', img: '/assets/ppob-telkomsel.png', active: true }
+			{ id: 'prod_ppob_tsel50', kind: 'ppob', providerId: 'prov_manual', providerSku: 'TSEL-50', name: 'Pulsa Telkomsel 50rb', category: 'Pulsa & Data', basePrice: 50000, markup: 1500, saveBadge: 'Instan', ratingLabel: '9.7/10 · 640 orders', img: '/assets/ppob-telkomsel.png', active: true },
+			...buildExtraProducts()
 		],
 		promoCodes: [
-			{ code: 'HEMATDIGITAL', percentOff: 15, maxDiscount: 25000, minSpend: 20000, startsAt: '2026-01-01T00:00:00Z', endsAt: '2027-12-31T23:59:59Z', usageLimit: 10000, usedCount: 14, active: true }
+			{ code: 'HEMATDIGITAL', percentOff: 15, maxDiscount: 25000, minSpend: 20000, startsAt: '2026-01-01T00:00:00Z', endsAt: '2027-12-31T23:59:59Z', usageLimit: 10000, usedCount: 14, active: true },
+			...buildExtraPromos()
 		],
 		orders: [
 			{
@@ -288,7 +297,8 @@ function createSeedDatabase(): JsonDatabase {
 					{ type: 'PAYMENT_PAID', at: now, detail: 'Xendit QRIS settled' },
 					{ type: 'FULFILLED', at: now, detail: 'SN: SN-MLBB-SEED01' }
 				]
-			}
+			},
+			...buildExtraOrders(now)
 		],
 		affiliates: [
 			{
@@ -340,7 +350,8 @@ function createSeedDatabase(): JsonDatabase {
 				reports: [],
 				comments: [],
 				createdAt: now
-			}
+			},
+			...buildExtraThreads(now)
 		],
 		metaBuilds: [
 			{
@@ -382,7 +393,8 @@ function createSeedDatabase(): JsonDatabase {
 				votes: 29,
 				status: 'published',
 				createdAt: now
-			}
+			},
+			...buildExtraMetas(now)
 		],
 		creatorVideos: [
 			{ id: 'vid_1', affiliateId: 'aff_dinda', provider: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', title: 'Tutorial Rotasi Jungler Mythical Glory', publishedAt: now }
