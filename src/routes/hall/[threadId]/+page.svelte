@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LazyImage from '$lib/components/LazyImage.svelte';
 	import type { PageData } from './$types';
 	let { data }: { data: PageData } = $props();
 </script>
@@ -10,7 +11,7 @@
 		<h1 class="text-xl font-bold text-slate-900">{data.thread.title}</h1>
 		<p class="text-sm text-slate-700 leading-relaxed">{data.thread.body}</p>
 		{#if data.thread.mediaUrl}
-			<img src={data.thread.mediaUrl} alt={data.thread.title} class="rounded-xl max-h-96 object-cover border border-slate-100" />
+			<LazyImage src={data.thread.mediaUrl} alt={data.thread.title} class="max-h-96" />
 		{/if}
 		<div class="flex items-center gap-2 pt-3 border-t border-slate-100 text-xs">
 			<form method="POST" action="?/vote" class="inline">

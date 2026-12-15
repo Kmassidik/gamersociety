@@ -71,7 +71,7 @@
 		<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 			{#each filteredProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize) as p (p.id)}
 				<button type="button" onclick={() => (selectedId = p.id)} class="p-3.5 rounded-xl border text-left cursor-pointer flex items-center gap-3 {activeId === p.id ? 'border-[#0194F3] bg-[#ECF8FF]' : 'border-slate-200 bg-white hover:border-slate-300'}">
-					<LazyImage src={p.img} alt={p.name} class="w-12 h-12 rounded-lg shrink-0 border border-slate-100" />
+					<LazyImage src={p.img} alt={p.name} class="w-12 h-12 shrink-0" />
 					<div class="min-w-0">
 						<div class="text-[11px] font-bold text-[#0194F3]">{p.category}</div>
 						<div class="text-sm font-bold text-slate-900 truncate">{p.name}</div>

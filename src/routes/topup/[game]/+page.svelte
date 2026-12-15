@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import LazyImage from '$lib/components/LazyImage.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -46,7 +47,7 @@
 <main class="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
 	<section class="lg:col-span-7 space-y-6">
 		<div class="flex items-center gap-4">
-			<img src={data.game.img} alt={data.game.name} class="w-16 h-16 rounded-2xl object-cover border border-slate-200" />
+			<LazyImage src={data.game.img} alt={data.game.name} eager class="w-16 h-16 shrink-0" />
 			<div>
 				<div class="text-xs font-semibold text-[#0194F3]">{data.game.publisher}</div>
 				<h1 class="text-2xl font-bold text-slate-900">{data.game.name}</h1>
