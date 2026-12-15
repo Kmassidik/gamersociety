@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import DealShelf from '$lib/components/DealShelf.svelte';
 	import LazyImage from '$lib/components/LazyImage.svelte';
 	import Pagination from '$lib/components/Pagination.svelte';
 	import type { PageData } from './$types';
@@ -264,6 +265,31 @@
 			<LazyImage src="/assets/mlbb.jpg" alt="Mobile Legends 86 Diamonds" class="w-20 h-20 rounded-xl shrink-0 border-2 border-white/40" />
 		</button>
 	</section>
+
+	<!-- 4.5. Blibli-Style Category Deal Shelves -->
+	<DealShelf
+		title="Special deals hari ini"
+		viewAllHref="/topup/mobile-legends"
+		spotlightBadge="Tengah Bulan Cuan"
+		spotlightTitle="Diskon s/d 15%"
+		spotlightSub="Top Up Game Resmi"
+		spotlightIcon="/assets/icons/diamond-gem.webp"
+		spotlightBg="from-[#EBF5FF] to-[#D6ECFF]"
+		products={data.products.filter((p) => p.kind === 'topup').slice(0, 8)}
+		onSelect={(id) => openCheckout(id, 'HEMATDIGITAL')}
+	/>
+
+	<DealShelf
+		title="PPOB & Tagihan Instan 24/7"
+		viewAllHref="/ppob"
+		spotlightBadge="Bayar Cepat"
+		spotlightTitle="Admin Hemat"
+		spotlightSub="PLN · E-Wallet · Pulsa"
+		spotlightIcon="/assets/icons/payout-coins.webp"
+		spotlightBg="from-[#FFF7ED] to-[#FFEDD5]"
+		products={data.products.filter((p) => p.kind === 'ppob').slice(0, 8)}
+		onSelect={(id) => openCheckout(id)}
+	/>
 
 	<!-- 5. Paginated 4-Column Product Grid -->
 	<section class="space-y-4 pt-2">
