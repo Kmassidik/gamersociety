@@ -22,7 +22,8 @@
 }
 
 :root {
-	--font-geist: 'Geist', system-ui, -apple-system, sans-serif;
+	--font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+	--font-heading: 'Urbanist', 'Manrope', system-ui, -apple-system, sans-serif;
 	--font-geist-mono: 'Geist Mono', ui-monospace, monospace;
 	--trv-blue: #0194f3;
 	--trv-blue-dark: #007ce8;
@@ -33,9 +34,15 @@
 
 @layer base {
 	body {
-		font-family: var(--font-geist);
+		font-family: var(--font-body);
 		background-color: #ffffff;
 		color: #0f172a;
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-heading);
 	}
 	:focus-visible {
 		outline: 2px solid var(--trv-blue);
