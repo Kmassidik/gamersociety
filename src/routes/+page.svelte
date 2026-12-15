@@ -10,6 +10,40 @@
 	let query = $state('');
 	let currentPage = $state(1);
 	const pageSize = 12;
+	let heroSlide = $state(0);
+
+	const heroSlides = [
+		{
+			badge: 'PROMO SPESIAL · HEMATDIGITAL',
+			title: 'Diskon 15% Semua Game & PPOB',
+			sub: 'Bayar via Xendit QRIS 0.7%, E-Wallet, atau Virtual Account. Proses otomatis < 30 detik.',
+			img: '/assets/hero-esports.jpg',
+			cta: 'Pakai HEMATDIGITAL',
+			action: 'promo' as const
+		},
+		{
+			badge: 'MOBILE LEGENDS · TERLARIS',
+			title: 'Weekly Diamond Pass & 86–2195 Diamonds',
+			sub: 'Top up resmi Moonton 24/7. Harga transparan tanpa biaya tersembunyi.',
+			img: '/assets/mlbb.jpg',
+			cta: 'Top Up MLBB',
+			href: '/topup/mobile-legends'
+		},
+		{
+			badge: 'VALORANT · RIOT GAMES',
+			title: 'Valorant Points Instan 475–11.000 VP',
+			sub: 'Langsung masuk ke akun Riot ID kamu dalam hitungan detik.',
+			img: '/assets/valorant.jpg',
+			cta: 'Top Up Valorant',
+			href: '/topup/valorant'
+		}
+	];
+
+	const slide = $derived(heroSlides[heroSlide]);
+
+	function stepSlide(delta: number) {
+		heroSlide = (heroSlide + delta + heroSlides.length) % heroSlides.length;
+	}
 	let modalProductId = $state<string | null>(null);
 	let targetId = $state('');
 	let targetZone = $state('');
@@ -82,161 +116,163 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (modalProductId = null)} />
 
-<!-- Traveloka-Style Hero + Floating White Search Widget -->
-<section class="relative overflow-hidden bg-[#0F172A]">
-	<img src="/assets/hero-esports.jpg" alt="GamerSociety Hero" class="absolute inset-0 w-full h-full object-cover opacity-45" />
-	<div class="absolute inset-0 bg-gradient-to-b from-[#0B192C]/80 via-[#0B192C]/55 to-[#0B192C]/85"></div>
+<main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
+	<!-- 1. Blibli-Style Hero Carousel -->
+	<section class="relative">
+		<div class="relative rounded-2xl overflow-hidden h-52 sm:h-72 bg-[#0047B3] shadow-md border border-slate-200/80">
+			<LazyImage src={slide.img} alt={slide.title} eager class="absolute inset-0 w-full h-full" />
+			<div class="absolute inset-0 bg-gradient-to-r from-[#003E9E]/92 via-[#0066E5]/75 to-transparent"></div>
+			<div class="relative z-10 h-full p-6 sm:p-10 flex flex-col justify-between text-white max-w-2xl">
+				<span class="w-fit px-3 py-1 rounded-full bg-white text-[#0066E5] text-[11px] font-extrabold tracking-wide shadow-xs">
+					{slide.badge}
+				</span>
+				<div class="space-y-2">
+					<h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">{slide.title}</h1>
+					<p class="text-xs sm:text-sm text-blue-100 max-w-lg">{slide.sub}</p>
+					<div class="pt-1">
+						{#if slide.action === 'promo'}
+							<button
+								type="button"
+								onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
+								class="px-5 py-2 rounded-full bg-[#FFB800] hover:bg-[#F5A800] text-slate-900 font-extrabold text-xs cursor-pointer transition shadow-sm"
+							>
+								{slide.cta}
+							</button>
+						{:else}
+							<a
+								href={slide.href}
+								class="inline-block px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#0066E5] font-extrabold text-xs transition shadow-sm"
+							>
+								{slide.cta}
+							</a>
+						{/if}
+					</div>
+				</div>
+			</div>
 
-	<div class="relative z-10 max-w-5xl mx-auto px-6 pt-10 pb-14 space-y-6">
-		<h1 class="text-center text-2xl sm:text-4xl font-bold text-white tracking-tight">
-			Top Up Game &amp; PPOB Instan Pilihan Gamer Indonesia
-		</h1>
+			<!-- Prev / Next circular buttons -->
+			<button
+				type="button"
+				aria-label="Slide sebelumnya"
+				onclick={() => stepSlide(-1)}
+				class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#0066E5] shadow-md flex items-center justify-center font-bold cursor-pointer transition"
+			>
+				‹
+			</button>
+			<button
+				type="button"
+				aria-label="Slide berikutnya"
+				onclick={() => stepSlide(1)}
+				class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#0066E5] shadow-md flex items-center justify-center font-bold cursor-pointer transition"
+			>
+				›
+			</button>
 
-		<div class="bg-white rounded-2xl shadow-2xl p-5 space-y-4 text-slate-900">
-			<div role="tablist" class="flex flex-wrap items-center gap-2 pb-3 border-b border-slate-100">
-				{#each ['Semua', 'Top Up Game', 'E-Wallet', 'Token & Tagihan', 'Pulsa & Data'] as cat}
+			<!-- Pill dot indicators -->
+			<div class="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-slate-900/50 backdrop-blur-xs px-2.5 py-1.5 rounded-full">
+				{#each heroSlides as _, idx}
 					<button
 						type="button"
-						role="tab"
-						aria-selected={activeCat === cat}
-						onclick={() => (activeCat = cat)}
-						class="px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer {activeCat === cat
-							? 'bg-[#0194F3] text-white'
-							: 'text-slate-600 hover:bg-slate-100'}"
-					>
-						{cat}
-					</button>
+						aria-label="Slide {idx + 1}"
+						onclick={() => (heroSlide = idx)}
+						class="h-1.5 rounded-full transition-all cursor-pointer {heroSlide === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}"
+					></button>
 				{/each}
-			</div>
-
-			<div class="flex flex-col sm:flex-row gap-2.5">
-				<div class="flex-1 flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3.5 h-11 focus-within:bg-white focus-within:border-[#0194F3] transition">
-					<svg class="w-4 h-4 text-slate-400 mr-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-					<input bind:value={query} type="search" placeholder="Cari Mobile Legends, Valorant, Token PLN, Saldo DANA..." class="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 outline-none" />
-				</div>
-				<a href="/search?q={encodeURIComponent(query)}" class="h-11 px-6 rounded-xl bg-[#0194F3] hover:bg-[#007CE8] text-white font-semibold text-xs flex items-center justify-center shrink-0 transition">
-					Cari Semua
-				</a>
-			</div>
-
-			<div class="flex flex-wrap items-center justify-center gap-5 text-[11px] text-slate-500 pt-1">
-				<span>Pembayaran Resmi <strong class="text-slate-700">Xendit</strong></span>
-				<span>·</span>
-				<span>Proses Otomatis &lt; 30 Detik</span>
-				<span>·</span>
-				<span>QRIS 0.7% · E-Wallet · Virtual Account</span>
-			</div>
-		</div>
-	</div>
-</section>
-
-<main class="max-w-6xl mx-auto px-6 py-10 space-y-12">
-	<!-- New User Coupons -->
-	<section class="space-y-3">
-		<div>
-			<h2 class="text-lg font-bold text-slate-900">Kupon Promo Pengguna</h2>
-			<p class="text-xs text-slate-500">Salin kode promo dan pakai langsung saat checkout Xendit.</p>
-		</div>
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-			<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3">
-				<div>
-					<div class="flex items-center justify-between">
-						<span class="text-xs font-bold text-slate-900">Diskon 15% Top Up &amp; PPOB</span>
-						<span class="px-2 py-0.5 rounded bg-blue-50 text-[#0194F3] text-[10px] font-bold">Semua</span>
-					</div>
-					<p class="text-xs text-slate-500 mt-1">Maksimal Rp 25.000 · Min. belanja Rp 20.000</p>
-				</div>
-				<div class="pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
-					<span class="font-mono text-xs font-bold text-slate-700">HEMATDIGITAL</span>
-					<button type="button" onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')} class="px-3 py-1 rounded-full bg-[#ECF8FF] text-[#0194F3] text-xs font-bold hover:bg-blue-100 cursor-pointer">PAKAI</button>
-				</div>
-			</div>
-
-			<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3">
-				<div>
-					<div class="flex items-center justify-between">
-						<span class="text-xs font-bold text-slate-900">Fee QRIS Hemat 0.7%</span>
-						<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">QRIS</span>
-					</div>
-					<p class="text-xs text-slate-500 mt-1">Otomatis aktif untuk semua metode bayar QRIS Xendit.</p>
-				</div>
-				<div class="pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
-					<span class="font-mono text-xs font-bold text-slate-700">OTOMATIS</span>
-					<a href="/ppob" class="px-3 py-1 rounded-full bg-[#ECF8FF] text-[#0194F3] text-xs font-bold hover:bg-blue-100">CEK PPOB</a>
-				</div>
-			</div>
-
-			<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between gap-3">
-				<div>
-					<div class="flex items-center justify-between">
-						<span class="text-xs font-bold text-slate-900">Komisi Affiliate s/d 10%</span>
-						<span class="px-2 py-0.5 rounded bg-orange-50 text-[#FF5E1F] text-[10px] font-bold">Kreator</span>
-					</div>
-					<p class="text-xs text-slate-500 mt-1">Cair kilat ke rekening/e-wallet via Xendit Payouts.</p>
-				</div>
-				<div class="pt-3 border-t border-dashed border-slate-200 flex items-center justify-between">
-					<span class="font-mono text-xs font-bold text-slate-700">DINDA10</span>
-					<a href="/affiliate" class="px-3 py-1 rounded-full bg-[#ECF8FF] text-[#0194F3] text-xs font-bold hover:bg-blue-100">DAFTAR</a>
-				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Sticker Pop Quick-Pick Icons -->
-	<section class="space-y-3">
-		<div class="flex items-center justify-between">
-			<h2 class="text-sm font-bold text-slate-900">Kategori &amp; Akses Cepat</h2>
-			<span class="text-[11px] text-slate-400 font-medium">Sticker Pop WebP Icons</span>
-		</div>
-		<div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5">
+	<!-- 2. Centered 4-Item Trust Strip (Blibli-style) -->
+	<section class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 py-1 text-xs font-semibold text-slate-700">
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>100% Resmi &amp; Legal</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Auto-Refund &gt;15 Menit</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Proses Instan 24/7</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Pembayaran Aman Xendit</span>
+	</section>
+
+	<!-- 3. Horizontal Pill Icon Rail (Sticker Pop WebP) -->
+	<section class="bg-white border border-slate-200/80 rounded-2xl p-2.5 shadow-xs overflow-x-auto">
+		<div class="flex items-center gap-2 min-w-max">
 			{#each [
-				{ icon: '/assets/icons/diamond-gem.webp', label: 'Diamonds', href: '/topup/mobile-legends' },
-				{ icon: '/assets/icons/moba-shield.webp', label: 'MOBA', href: '/topup/mobile-legends' },
-				{ icon: '/assets/icons/moba-weapons.webp', label: 'Meta Build', href: '/meta' },
-				{ icon: '/assets/icons/fps-crate.webp', label: 'Supply Crate', href: '/topup/free-fire' },
-				{ icon: '/assets/icons/fps-core.webp', label: 'Valorant VP', href: '/topup/valorant' },
-				{ icon: '/assets/icons/fps-crosshair.webp', label: 'Shooter', href: '/topup/valorant' },
-				{ icon: '/assets/icons/rpg-prism.webp', label: 'PPOB', href: '/ppob' },
-				{ icon: '/assets/icons/battle-pass.webp', label: 'Battle Pass', href: '/creator/pro' },
-				{ icon: '/assets/icons/game-controller.webp', label: 'Komunitas', href: '/hall' }
+				{ icon: '/assets/icons/rpg-prism.webp', label: 'Tagihan & PPOB', href: '/ppob', promo: false },
+				{ icon: '/assets/icons/diamond-gem.webp', label: 'Diamonds MLBB', href: '/topup/mobile-legends', promo: true },
+				{ icon: '/assets/icons/fps-core.webp', label: 'Valorant VP', href: '/topup/valorant', promo: false },
+				{ icon: '/assets/icons/fps-crate.webp', label: 'Free Fire', href: '/topup/free-fire', promo: true },
+				{ icon: '/assets/icons/moba-weapons.webp', label: 'Meta Build', href: '/meta', promo: false },
+				{ icon: '/assets/icons/game-controller.webp', label: 'Hall Komunitas', href: '/hall', promo: false },
+				{ icon: '/assets/icons/aff-megaphone.webp', label: 'Komisi 10%', href: '/affiliate', promo: true },
+				{ icon: '/assets/icons/battle-pass.webp', label: 'Kreator Pro', href: '/creator/pro', promo: false },
+				{ icon: '/assets/icons/payout-coins.webp', label: 'Tarik Komisi', href: '/creator/withdrawals', promo: false }
 			] as item}
 				<a
 					href={item.href}
-					class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-200/80 hover:border-[#0194F3] hover:bg-[#ECF8FF]/40 transition group"
+					class="relative flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#ECF8FF] transition group shrink-0"
 				>
-					<img src={item.icon} alt={item.label} loading="lazy" decoding="async" class="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-200" />
-					<span class="text-[11px] font-semibold text-slate-700 group-hover:text-[#0194F3] text-center leading-tight">{item.label}</span>
+					{#if item.promo}
+						<span class="absolute -top-1 left-2 px-1.5 py-0.2 rounded bg-rose-500 text-white text-[9px] font-extrabold leading-tight">Promo</span>
+					{/if}
+					<img src={item.icon} alt={item.label} loading="lazy" decoding="async" class="w-9 h-9 object-contain group-hover:scale-110 transition-transform" />
+					<span class="text-xs font-semibold text-slate-700 group-hover:text-[#0184F3]">{item.label}</span>
 				</a>
 			{/each}
 		</div>
 	</section>
 
-	<!-- Ongoing Promotions Banner -->
-	<section class="space-y-3">
-		<h2 class="text-lg font-bold text-slate-900">Ongoing Promotions</h2>
-		<button type="button" onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')} class="w-full relative rounded-2xl overflow-hidden h-44 sm:h-52 text-left group cursor-pointer shadow-md block border border-slate-200">
-			<img src="/assets/hero-esports.jpg" alt="Ongoing Promo" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
-			<div class="absolute inset-0 bg-gradient-to-r from-[#0057B8]/92 via-[#0194F3]/75 to-transparent"></div>
-			<div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between text-white">
-				<span class="w-fit px-3 py-1 rounded-full bg-white text-[#0194F3] text-xs font-bold">PROMO SPESIAL · HEMATDIGITAL</span>
-				<div class="max-w-lg space-y-1">
-					<h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Diskon 15% Semua Game &amp; PPOB</h3>
-					<p class="text-xs sm:text-sm text-blue-100">Klik banner ini untuk langsung checkout dengan kode promo HEMATDIGITAL.</p>
+	<!-- 4. Dual Promo Deal Banner (Blibli-style) -->
+	<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+		<button
+			type="button"
+			onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
+			class="lg:col-span-7 rounded-2xl bg-gradient-to-r from-[#0055D4] via-[#0184F3] to-[#0055D4] p-6 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center justify-between gap-4 border border-blue-400/30"
+		>
+			<div class="space-y-1.5">
+				<span class="inline-block px-2.5 py-0.5 rounded bg-[#FFB800] text-slate-900 text-[10px] font-extrabold uppercase">Tengah Bulan Cuan</span>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">DISKON 15% TOP UP &amp; PPOB</h2>
+				<p class="text-xs text-blue-100">Pakai kode <strong class="font-mono text-white">HEMATDIGITAL</strong> · Ekstra Hemat s.d Rp 25.000</p>
+			</div>
+			<img src="/assets/icons/diamond-gem.webp" alt="Promo" loading="lazy" decoding="async" class="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0" />
+		</button>
+
+		<button
+			type="button"
+			onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
+			class="lg:col-span-5 rounded-2xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] p-5 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center justify-between gap-4"
+		>
+			<div class="space-y-1">
+				<div class="text-xs font-bold text-teal-100">Mobile Legends · 86 Diamonds</div>
+				<div class="inline-block px-3 py-1 rounded-xl bg-[#FFB800] text-slate-900 font-mono font-extrabold text-lg">Rp 21.000</div>
+				<div class="flex items-center gap-2 text-xs">
+					<span class="line-through text-teal-100 font-mono">Rp 24.500</span>
+					<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-extrabold">15%</span>
 				</div>
 			</div>
+			<LazyImage src="/assets/mlbb.jpg" alt="Mobile Legends 86 Diamonds" class="w-20 h-20 rounded-xl shrink-0 border-2 border-white/40" />
 		</button>
 	</section>
 
-	<!-- 4-Column Product Grid -->
-	<section class="space-y-4">
-		<div class="flex items-center justify-between">
+	<!-- 5. Paginated 4-Column Product Grid -->
+	<section class="space-y-4 pt-2">
+		<div class="flex flex-wrap items-center justify-between gap-3">
 			<div>
 				<h2 class="text-lg font-bold text-slate-900">Top Up Game &amp; PPOB Populer</h2>
-				<p class="text-xs text-slate-500">Klik kartu untuk checkout langsung atau buka halaman game.</p>
+				<p class="text-xs text-slate-500">Klik kartu untuk checkout langsung atau filter kategori di bawah.</p>
 			</div>
-			<div class="flex gap-2">
-				{#each data.games as g}
-					<a href="/topup/{g.slug}" class="text-xs font-semibold text-[#0194F3] hover:underline hidden sm:inline">{g.name}</a>
+			<div role="tablist" class="flex flex-wrap items-center gap-1.5">
+				{#each ['Semua', 'Top Up Game', 'E-Wallet', 'Token & Tagihan', 'Pulsa & Data'] as cat}
+					<button
+						type="button"
+						role="tab"
+						aria-selected={activeCat === cat}
+						onclick={() => {
+							activeCat = cat;
+							currentPage = 1;
+						}}
+						class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer {activeCat === cat
+							? 'bg-[#0184F3] text-white'
+							: 'bg-slate-100 text-slate-600 hover:bg-slate-200'}"
+					>
+						{cat}
+					</button>
 				{/each}
 			</div>
 		</div>

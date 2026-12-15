@@ -1,9 +1,11 @@
 <script lang="ts">
 	import '../app.css';
+	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import type { Snippet } from 'svelte';
 
 	let { children }: { children: Snippet } = $props();
+	let headerQuery = $state('');
 
 	const navItems = [
 		{ href: '/', label: 'Top Up', match: (p: string) => p === '/' || p.startsWith('/topup') },
@@ -11,59 +13,98 @@
 		{ href: '/hall', label: 'Hall', match: (p: string) => p.startsWith('/hall') },
 		{ href: '/meta', label: 'Meta', match: (p: string) => p.startsWith('/meta') },
 		{ href: '/affiliate', label: 'Affiliate', match: (p: string) => p.startsWith('/affiliate') },
-		{ href: '/creator/commissions', label: 'Kreator', match: (p: string) => p.startsWith('/creator') },
-		{ href: '/search', label: 'Cari', match: (p: string) => p.startsWith('/search') }
+		{ href: '/creator/commissions', label: 'Kreator', match: (p: string) => p.startsWith('/creator') }
 	];
+
+	function submitHeaderSearch(e: SubmitEvent) {
+		e.preventDefault();
+		const q = headerQuery.trim();
+		goto(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+	}
 </script>
 
 <div class="min-h-screen flex flex-col bg-white text-slate-900">
 	{#if navigating.to}
-		<div aria-label="Memuat halaman" class="fixed top-0 left-0 right-0 h-1 bg-[#0194F3]/20 z-50 overflow-hidden">
-			<div class="h-full w-1/2 bg-[#0194F3] animate-pulse rounded-r-full"></div>
+		<div aria-label="Memuat halaman" class="fixed top-0 left-0 right-0 h-1 bg-white/30 z-50 overflow-hidden">
+			<div class="h-full w-1/2 bg-[#FFB800] animate-pulse rounded-r-full"></div>
 		</div>
 	{/if}
-	<header class="border-b border-slate-200/80 sticky top-0 bg-white/95 backdrop-blur-md z-40">
-		<div class="h-16 px-5 max-w-6xl w-full mx-auto flex items-center justify-between gap-4">
-			<a href="/" class="flex items-center gap-2.5 shrink-0">
-				<span class="w-8 h-8 rounded-lg bg-[#0194F3] text-white font-bold text-base flex items-center justify-center shadow-xs">G</span>
-				<span class="font-bold text-base tracking-tight text-slate-900">gamersociety<span class="text-[#0194F3]">.id</span></span>
+
+	<header class="sticky top-0 z-40 bg-gradient-to-r from-[#0066E5] via-[#0184F3] to-[#0066E5] text-white shadow-md">
+		<!-- Top micro utility bar -->
+		<div class="hidden md:block border-b border-white/10">
+			<div class="max-w-6xl mx-auto px-5 h-7 flex items-center justify-between text-[11px] text-blue-100">
+				<div class="flex items-center gap-4">
+					<a href="/hall" class="hover:text-white transition">Hall Komunitas</a>
+					<a href="/meta" class="hover:text-white transition">Meta &amp; Build</a>
+					<a href="/meta/leaderboard" class="hover:text-white transition">Leaderboard</a>
+				</div>
+				<div class="flex items-center gap-4">
+					<a href="/affiliate" class="hover:text-white transition">Jadi Affiliate</a>
+					<a href="/creator/pro" class="hover:text-white transition">Kreator Pro</a>
+					<a href="/settings" class="hover:text-white transition font-semibold text-white">Cek daftar pesanan</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Main Blibli-style search bar row -->
+		<div class="max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
+			<a href="/" class="flex items-center gap-2 shrink-0">
+				<span class="w-8 h-8 rounded-xl bg-white text-[#0184F3] font-extrabold text-base flex items-center justify-center shadow-xs">G</span>
+				<span class="font-extrabold text-lg tracking-tight text-white hidden sm:inline">gamersociety<span class="text-[#7DD3FC]">.id</span></span>
 			</a>
 
-			<nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 text-xs font-semibold">
+			<form onsubmit={submitHeaderSearch} class="flex-1 flex items-center bg-white rounded-full p-1 pl-4 shadow-xs">
+				<input
+					bind:value={headerQuery}
+					type="search"
+					placeholder="Cari game, diamond, pulsa, token PLN, atau meta..."
+					class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+				/>
+				<button
+					type="submit"
+					aria-label="Cari"
+					class="w-8 h-8 rounded-full bg-[#0184F3] hover:bg-[#0066E5] text-white flex items-center justify-center shrink-0 cursor-pointer transition"
+				>
+					<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+						<circle cx="11" cy="11" r="7" />
+						<path d="m20 20-3.5-3.5" stroke-linecap="round" />
+					</svg>
+				</button>
+			</form>
+
+			<div class="flex items-center gap-2 shrink-0 text-xs">
+				<a href="/settings" class="px-4 py-1.5 rounded-full border border-white/80 text-white font-bold hover:bg-white/15 transition hidden sm:inline">Akun</a>
+				<a href="/admin" class="px-4 py-1.5 rounded-full bg-white text-[#0184F3] font-bold hover:bg-blue-50 transition shadow-xs">Admin</a>
+			</div>
+		</div>
+
+		<!-- Sub-header category & quick nav row -->
+		<div class="max-w-6xl mx-auto px-5 pb-2.5 flex items-center justify-between gap-4 text-[11px] overflow-x-auto">
+			<nav aria-label="Navigasi utama" class="flex items-center gap-1.5 shrink-0">
 				{#each navItems as item}
 					{@const active = item.match(page.url.pathname)}
 					<a
 						href={item.href}
 						aria-current={active ? 'page' : undefined}
-						class="px-3 py-1.5 rounded-full transition {active
-							? 'bg-[#ECF8FF] text-[#0194F3]'
-							: 'text-slate-600 hover:text-[#0194F3] hover:bg-slate-50'}"
+						class="px-3 py-1 rounded-full font-semibold transition shrink-0 {active
+							? 'bg-white text-[#0184F3]'
+							: 'bg-white/10 text-blue-50 hover:bg-white/20'}"
 					>
 						{item.label}
 					</a>
 				{/each}
 			</nav>
-
-			<div class="flex items-center gap-2 text-xs">
-				<a href="/settings" class="px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 hidden sm:inline">Akun</a>
-				<a href="/admin" class="px-3.5 py-1.5 rounded-full bg-[#0194F3] hover:bg-[#007CE8] text-white font-semibold transition">Admin</a>
+			<div class="hidden lg:flex items-center gap-3 text-blue-100 shrink-0">
+				<a href="/topup/mobile-legends" class="hover:text-white">Mobile Legends</a>
+				<span class="opacity-40">|</span>
+				<a href="/topup/valorant" class="hover:text-white">Valorant</a>
+				<span class="opacity-40">|</span>
+				<a href="/topup/free-fire" class="hover:text-white">Free Fire</a>
+				<span class="opacity-40">|</span>
+				<a href="/ppob" class="hover:text-white">Token PLN &amp; DANA</a>
 			</div>
 		</div>
-
-		<nav aria-label="Navigasi mobile" class="md:hidden flex items-center gap-1.5 overflow-x-auto px-4 pb-2.5 text-[11px] font-semibold">
-			{#each navItems as item}
-				{@const active = item.match(page.url.pathname)}
-				<a
-					href={item.href}
-					aria-current={active ? 'page' : undefined}
-					class="px-3 py-1 rounded-full shrink-0 transition {active
-						? 'bg-[#0194F3] text-white'
-						: 'bg-slate-100 text-slate-600 hover:text-[#0194F3]'}"
-				>
-					{item.label}
-				</a>
-			{/each}
-		</nav>
 	</header>
 
 	<div class="flex-1">
