@@ -1,9 +1,19 @@
 import { describe, expect, it } from 'bun:test';
+process.env.XENDIT_DRY_RUN = 'true';
+import { escapeCsvCell, hashPin, verifyPinHash } from './crypto';
 import { POST as createOrderPost } from '../../routes/api/orders/+server';
 import { POST as xenditWebhookPost } from '../../routes/api/webhooks/xendit/+server';
 import { GET as exportCsvGet } from '../../routes/api/creator/commissions/export/+server';
-import { POST as setRolePost } from '../../routes/api/auth/role/+server';
+import { GET as healthGet } from '../../routes/api/health/+server';
+import { POST as promoValidatePost } from '../../routes/api/promo/validate/+server';
 import { GET as referralGet } from '../../routes/r/[code]/+server';
+
+const mockEvent = (request: Request) => ({
+	request,
+	url: new URL(request.url),
+	locals: { supabase: null, session: null, user: null },
+	getClientAddress: () => '127.0.0.1'
+});
 
 describe('HTTP API Route Handlers', () => {
 	it('POST /api/orders creates an order and rejects invalid targetId', async () => {
@@ -12,7 +22,7 @@ describe('HTTP API Route Handlers', () => {
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ productId: 'prod_mlbb_86', targetId: '12', paymentMethod: 'QRIS' })
 		});
-		const badRes = await createOrderPost({ request: badReq } as never);
+		const badRes = await createOrderPost(mockEvent(badReq) as never);
 		expect(badRes.status).toBe(400);
 
 		const okReq = new Request('http://localhost:3000/api/orders', {
@@ -26,16 +36,25 @@ describe('HTTP API Route Handlers', () => {
 				idempotencyKey: `api-test-${Date.now()}`
 			})
 		});
-		const okRes = await createOrderPost({ request: okReq } as never);
+		const okRes = await createOrderPost(mockEvent(okReq) as never);
 		expect(okRes.status).toBe(200);
 		const json = (await okRes.json()) as { order: { id: string; status: string } };
 		expect(json.order.status).toBe('pending');
 
-		// Settle via POST /api/webhooks/xendit (passing x-callback-token if configured)
 		const whHeaders: Record<string, string> = { 'Content-Type': 'application/json' };
 		if (process.env.XENDIT_WEBHOOK_TOKEN) {
 			whHeaders['x-callback-token'] = process.env.XENDIT_WEBHOOK_TOKEN;
 		}
+		// Unknown status must be ignored, NOT marked as PAID
+		const ignoredReq = new Request('http://localhost:3000/api/webhooks/xendit', {
+			method: 'POST',
+			headers: whHeaders,
+			body: JSON.stringify({ external_id: json.order.id, status: 'PENDING' })
+		});
+		const ignoredRes = await xenditWebhookPost({ request: ignoredReq } as never);
+		expect(((await ignoredRes.json()) as { ignored?: boolean }).ignored).toBe(true);
+
+		// PAID settles the order
 		const whReq = new Request('http://localhost:3000/api/webhooks/xendit', {
 			method: 'POST',
 			headers: whHeaders,
@@ -47,29 +66,42 @@ describe('HTTP API Route Handlers', () => {
 		expect(whJson.orderStatus).toBe('paid');
 	});
 
-	it('GET /api/creator/commissions/export returns CSV attachment', async () => {
-		const res = await exportCsvGet({} as never);
+	it('GET /api/creator/commissions/export returns sanitized CSV attachment', async () => {
+		const res = await exportCsvGet({ locals: { supabase: null, user: null } } as never);
 		expect(res.status).toBe(200);
 		expect(res.headers.get('content-type')).toContain('text/csv');
 		const text = await res.text();
 		expect(text).toContain('id,kind,amount,ref,created_at');
+		expect(escapeCsvCell('=CMD()')).toBe('"\'=CMD()"');
 	});
 
-	it('POST /api/auth/role sets role cookie', async () => {
-		let savedRole = '';
-		const cookies = {
-			set: (_name: string, val: string) => {
-				savedRole = val;
-			}
-		};
-		const req = new Request('http://localhost:3000/api/auth/role', {
+	it('scrypt PIN hashing verifies correctly and uses unique salts', () => {
+		const h1 = hashPin('123456');
+		const h2 = hashPin('123456');
+		expect(h1.startsWith('scrypt:')).toBe(true);
+		expect(h1).not.toBe(h2);
+		expect(verifyPinHash('123456', h1)).toBe(true);
+		expect(verifyPinHash('654321', h1)).toBe(false);
+	});
+
+	it('GET /api/health returns service status', async () => {
+		const res = await healthGet({} as never);
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as { status: string };
+		expect(body.status).toBe('ok');
+	});
+
+	it('POST /api/promo/validate validates promo codes server-side', async () => {
+		const req = new Request('http://localhost:3000/api/promo/validate', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ role: 'creator' })
+			body: JSON.stringify({ code: 'HEMATDIGITAL', subtotal: 50000 })
 		});
-		const res = await setRolePost({ request: req, cookies } as never);
+		const res = await promoValidatePost({ request: req } as never);
 		expect(res.status).toBe(200);
-		expect(savedRole).toBe('creator');
+		const body = (await res.json()) as { valid: boolean; discount: number };
+		expect(body.valid).toBe(true);
+		expect(body.discount).toBeGreaterThan(0);
 	});
 
 	it('GET /r/[code] redirects to /?ref=CODE', async () => {

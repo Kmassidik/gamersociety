@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { calculatePaymentFee, type PaymentMethod } from '../fees';
 import type { JsonDatabase, Order } from '../jsonDb';
 import { jsonFileRepository, type DatabaseRepository } from '../repositories/repository';
@@ -7,6 +8,8 @@ import { validateOrderTarget, validatePromoDiscount } from './pricing.service';
 
 export interface CreateOrderInput {
 	userId?: string;
+	clientIp?: string;
+	buyerContact?: string;
 	productId: string;
 	targetId: string;
 	targetZone?: string;
@@ -20,9 +23,14 @@ function findExistingOrder(db: JsonDatabase, key?: string): Order | undefined {
 	return key ? db.orders.find((o) => o.idempotencyKey === key) : undefined;
 }
 
-function resolveValidReferral(db: JsonDatabase, code?: string): string | undefined {
+function resolveValidReferral(db: JsonDatabase, code?: string, buyerUserId?: string): string | undefined {
 	const clean = (code ?? '').trim().toUpperCase();
-	return clean && db.affiliates.some((a) => a.code === clean) ? clean : undefined;
+	if (!clean) return undefined;
+	const aff = db.affiliates.find((a) => a.code === clean);
+	if (!aff) return undefined;
+	// Prevent self-referral commission farming
+	if (buyerUserId && aff.userId === buyerUserId) return undefined;
+	return clean;
 }
 
 function buildOrderEntity(
@@ -35,12 +43,13 @@ function buildOrderEntity(
 	const net = Math.max(0, subtotal - discount);
 	const paymentFee = calculatePaymentFee(net, params.paymentMethod);
 	const totalPrice = net + paymentFee;
-	const id = `GS-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+	const rand = randomBytes(4).toString('hex').toUpperCase();
+	const id = `GS-${Date.now().toString(36).toUpperCase()}-${rand}`;
 	const now = new Date().toISOString();
 	return {
 		id,
 		idempotencyKey: params.idempotencyKey,
-		userId: params.userId ?? 'dinda',
+		userId: params.userId ?? 'guest',
 		productId: product.id,
 		productName: product.gameName ? `${product.gameName} — ${product.name}` : product.name,
 		providerId: product.providerId,
@@ -52,18 +61,20 @@ function buildOrderEntity(
 		paymentFee,
 		totalPrice,
 		promoCode: discount > 0 ? params.promoCode?.trim().toUpperCase() : undefined,
-		referralCode: resolveValidReferral(db, params.referralCode),
+		referralCode: resolveValidReferral(db, params.referralCode, params.userId),
 		paymentMethod: params.paymentMethod,
 		status: 'pending',
-		xenditInvoiceId: `xnd_sbx_${id}`,
 		createdAt: now,
 		events: [{ type: 'ORDER_CREATED', at: now, detail: `Total Rp ${totalPrice.toLocaleString('id-ID')}` }]
 	};
 }
 
 export function createOrder(params: CreateOrderInput, repo: DatabaseRepository = jsonFileRepository): Order {
-	if (!checkRateLimit(`order:${params.targetId}`, 5, 60_000)) {
+	if (!checkRateLimit(`order:target:${params.targetId}`, 5, 60_000)) {
 		throw new Error('Terlalu banyak pesanan (maks 5 order/menit per target).');
+	}
+	if (params.clientIp && !checkRateLimit(`order:ip:${params.clientIp}`, 15, 60_000)) {
+		throw new Error('Terlalu banyak permintaan dari IP Anda. Coba lagi sebentar.');
 	}
 	return repo.mutate((db) => {
 		const existing = findExistingOrder(db, params.idempotencyKey);
@@ -84,12 +95,16 @@ export function createOrder(params: CreateOrderInput, repo: DatabaseRepository =
 export function applyXenditWebhook(
 	orderId: string,
 	invoiceId?: string,
+	paidAmount?: number,
 	repo: DatabaseRepository = jsonFileRepository
 ): { order: Order; triggered: boolean } {
 	return repo.mutate((db) => {
 		const order = db.orders.find((o) => o.id === orderId);
 		if (!order) throw new Error('Order tidak ditemukan.');
 		if (order.status !== 'pending') return { order, triggered: false };
+		if (typeof paidAmount === 'number' && paidAmount < order.totalPrice) {
+			throw new Error(`Jumlah pembayaran kurang (dibayar ${paidAmount}, tagihan ${order.totalPrice}).`);
+		}
 
 		const now = new Date().toISOString();
 		order.status = 'paid';
@@ -100,11 +115,28 @@ export function applyXenditWebhook(
 	});
 }
 
+export function expireOrder(orderId: string, repo: DatabaseRepository = jsonFileRepository): Order {
+	return repo.mutate((db) => {
+		const order = db.orders.find((o) => o.id === orderId);
+		if (!order) throw new Error('Order tidak ditemukan.');
+		if (order.status !== 'pending') return order;
+
+		const now = new Date().toISOString();
+		order.status = 'failed';
+		order.failureReason = 'Invoice kedaluwarsa (EXPIRED)';
+		order.events.push({ type: 'EXPIRED', at: now, detail: order.failureReason });
+		return order;
+	});
+}
+
 export function fulfillOrder(orderId: string, snReceipt: string, repo: DatabaseRepository = jsonFileRepository): Order {
 	return repo.mutate((db) => {
 		const order = db.orders.find((o) => o.id === orderId);
 		if (!order) throw new Error('Order tidak ditemukan.');
 		if (order.status === 'success') return order;
+		if (order.status !== 'paid' && order.status !== 'processing') {
+			throw new Error(`Order dengan status '${order.status}' tidak dapat di-fulfill.`);
+		}
 
 		const now = new Date().toISOString();
 		order.status = 'success';
@@ -120,6 +152,10 @@ export function refundOrder(orderId: string, reason: string, repo: DatabaseRepos
 	return repo.mutate((db) => {
 		const order = db.orders.find((o) => o.id === orderId);
 		if (!order) throw new Error('Order tidak ditemukan.');
+		if (order.status === 'refunded') return order;
+		if (order.status === 'pending') {
+			throw new Error('Order yang belum dibayar tidak dapat di-refund.');
+		}
 
 		const now = new Date().toISOString();
 		order.status = 'refunded';

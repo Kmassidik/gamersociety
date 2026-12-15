@@ -98,11 +98,13 @@ export interface Order {
 
 export interface Affiliate {
 	id: string;
+	userId?: string;
 	handle: string;
 	name: string;
 	channel: string;
 	code: string;
 	tier: 'starter' | 'pro_partner';
+	kycStatus?: 'unregistered' | 'pending_kyc' | 'approved' | 'rejected';
 	rateBps: number; // 500 = 5%, 1000 = 10%
 	pinHash: string;
 	pinFailures: number;

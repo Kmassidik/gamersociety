@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /orders/
+Disallow: /settings
+Disallow: /creator/

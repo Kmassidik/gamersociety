@@ -1,24 +1,25 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	let busy = $state(false);
 
-	async function triggerWebhook(status: 'PAID' | 'TIMEOUT_REFUND') {
-		busy = true;
-		try {
-			await fetch('/api/webhooks/xendit', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ external_id: data.order.id, id: data.order.xenditInvoiceId, status })
-			});
-			await invalidateAll();
-		} finally {
-			busy = false;
-		}
-	}
+	onMount(() => {
+		const isLive = () =>
+			data.order.status === 'pending' || data.order.status === 'paid' || data.order.status === 'processing';
+		if (!isLive()) return;
+		const timer = setInterval(() => {
+			if (isLive()) void invalidateAll();
+			else clearInterval(timer);
+		}, 4000);
+		return () => clearInterval(timer);
+	});
 </script>
+
+<svelte:head>
+	<title>Pesanan {data.order.id} — GamerSociety.id</title>
+</svelte:head>
 
 <main class="max-w-2xl mx-auto px-6 py-10 space-y-6">
 	<div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
@@ -58,19 +59,20 @@
 		</div>
 
 		{#if data.order.status === 'pending'}
-			<button type="button" disabled={busy} onclick={() => triggerWebhook('PAID')} class="px-5 py-2.5 rounded-xl bg-[#0194F3] hover:bg-[#007CE8] text-white text-xs font-bold cursor-pointer">
-				{busy ? 'Memproses...' : 'Simulasikan Webhook Xendit PAID (Sandbox)'}
-			</button>
-		{:else if data.order.status === 'paid'}
-			<div class="flex flex-wrap items-center gap-3">
-				<a href="/admin" class="px-4 py-2 rounded-xl bg-[#0194F3] text-white text-xs font-bold">Fulfill di /admin →</a>
-				<button type="button" disabled={busy} onclick={() => triggerWebhook('TIMEOUT_REFUND')} class="px-4 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold cursor-pointer">
-					Simulasikan Timeout &gt;15m (Auto-Refund)
-				</button>
+			<div class="rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs text-slate-700 flex items-center justify-between gap-3">
+				<div>
+					<div class="font-bold text-[#01204F]">Menunggu Pembayaran ({data.order.paymentMethod})</div>
+					<div class="text-slate-600 mt-0.5">Status diperbarui otomatis setiap 4 detik setelah pembayaran terkonfirmasi.</div>
+				</div>
+				<a href="/" class="px-4 py-2 rounded-xl bg-[#01204F] text-white font-bold shrink-0">Kembali</a>
+			</div>
+		{:else if data.order.status === 'paid' || data.order.status === 'processing'}
+			<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-800">
+				Pembayaran diterima. Sistem sedang memproses pengiriman otomatis ke akun Anda...
 			</div>
 		{:else if data.order.status === 'failed' || data.order.status === 'refunded'}
-			<a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer" class="inline-block px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
-				Kirim Bukti ke WhatsApp Support
+			<a href="https://wa.me/6281234567890?text=Halo%20CS%20GamerSociety,%20bantu%20cek%20pesanan%20{data.order.id}" target="_blank" rel="noreferrer" class="inline-block px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+				Hubungi WhatsApp Support
 			</a>
 		{/if}
 
