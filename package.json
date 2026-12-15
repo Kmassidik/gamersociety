@@ -10,7 +10,8 @@
 		"prepare": "svelte-kit sync || true",
 		"lint": "eslint src/",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"test": "bun test"
+		"test": "bun test src/",
+		"test:ui": "bunx @playwright/test test"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.20.0",
