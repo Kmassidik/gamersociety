@@ -1,6 +1,10 @@
 <script lang="ts">
+	import LazyImage from '$lib/components/LazyImage.svelte';
+	import Pagination from '$lib/components/Pagination.svelte';
 	import type { PageData } from './$types';
 	let { data }: { data: PageData } = $props();
+	let currentPage = $state(1);
+	const pageSize = 6;
 </script>
 
 <main class="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -21,7 +25,7 @@
 		</div>
 
 		<div class="space-y-3">
-			{#each data.threads as t (t.id)}
+			{#each data.threads.slice((currentPage - 1) * pageSize, currentPage * pageSize) as t (t.id)}
 				<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2.5">
 					<div class="flex items-center justify-between text-xs">
 						<span class="px-2.5 py-0.5 rounded bg-[#ECF8FF] text-[#0194F3] font-bold">{t.game}</span>
@@ -30,7 +34,7 @@
 					<a href="/hall/{t.id}" class="block text-base font-bold text-slate-900 hover:text-[#0194F3]">{t.title}</a>
 					<p class="text-xs text-slate-600 line-clamp-2">{t.body}</p>
 					{#if t.mediaUrl}
-						<img src={t.mediaUrl} alt={t.title} class="rounded-xl max-h-56 object-cover border border-slate-100" />
+						<LazyImage src={t.mediaUrl} alt={t.title} class="rounded-xl max-h-56 border border-slate-100" />
 					{/if}
 					<div class="flex items-center gap-3 pt-2 border-t border-slate-100 text-xs">
 						<form method="POST" action="?/vote" class="inline">
@@ -52,6 +56,7 @@
 				</div>
 			{/each}
 		</div>
+		<Pagination totalItems={data.threads.length} {pageSize} bind:currentPage />
 	</section>
 
 	<aside class="lg:col-span-4">

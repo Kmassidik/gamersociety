@@ -1,6 +1,9 @@
 <script lang="ts">
+	import Pagination from '$lib/components/Pagination.svelte';
 	import type { ActionData, PageData } from './$types';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
+	let prodPage = $state(1);
+	const prodPageSize = 8;
 </script>
 
 <main class="max-w-6xl mx-auto px-6 py-10 space-y-8">
@@ -131,8 +134,8 @@
 
 			<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 text-xs">
 				<h2 class="text-sm font-bold">Katalog Produk &amp; Markup ({data.products.length})</h2>
-				<div class="space-y-2 max-h-60 overflow-y-auto">
-					{#each data.products as p}
+				<div class="space-y-2">
+					{#each data.products.slice((prodPage - 1) * prodPageSize, prodPage * prodPageSize) as p}
 						<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
 							<div>
 								<div class="font-bold text-slate-900">{p.name} <span class="text-slate-400 font-normal">({p.category})</span></div>
@@ -147,6 +150,7 @@
 						</div>
 					{/each}
 				</div>
+				<Pagination totalItems={data.products.length} pageSize={prodPageSize} bind:currentPage={prodPage} />
 				<form method="POST" action="?/addProduct" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
 					<input name="name" required placeholder="Nama produk..." class="rounded-lg bg-slate-50 border border-slate-200 p-2" />
 					<select name="kind" class="rounded-lg bg-slate-50 border border-slate-200 p-2">

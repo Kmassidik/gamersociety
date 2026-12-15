@@ -1,6 +1,9 @@
 <script lang="ts">
+	import Pagination from '$lib/components/Pagination.svelte';
 	import type { PageData } from './$types';
 	let { data }: { data: PageData } = $props();
+	let currentPage = $state(1);
+	const pageSize = 6;
 </script>
 
 <main class="max-w-5xl mx-auto px-6 py-10 space-y-6">
@@ -36,7 +39,7 @@
 	</form>
 
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-		{#each data.builds as m (m.id)}
+		{#each data.builds.slice((currentPage - 1) * pageSize, currentPage * pageSize) as m (m.id)}
 			<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
 				<div class="flex items-center justify-between text-xs">
 					<span class="font-bold text-[#0194F3]">{m.game} · Patch {m.patch} · {m.role}</span>
@@ -59,4 +62,5 @@
 			</div>
 		{/each}
 	</div>
+	<Pagination totalItems={data.builds.length} {pageSize} bind:currentPage />
 </main>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import type { Snippet } from 'svelte';
 
 	let { children }: { children: Snippet } = $props();
@@ -17,6 +17,11 @@
 </script>
 
 <div class="min-h-screen flex flex-col bg-white text-slate-900">
+	{#if navigating.to}
+		<div aria-label="Memuat halaman" class="fixed top-0 left-0 right-0 h-1 bg-[#0194F3]/20 z-50 overflow-hidden">
+			<div class="h-full w-1/2 bg-[#0194F3] animate-pulse rounded-r-full"></div>
+		</div>
+	{/if}
 	<header class="border-b border-slate-200/80 sticky top-0 bg-white/95 backdrop-blur-md z-40">
 		<div class="h-16 px-5 max-w-6xl w-full mx-auto flex items-center justify-between gap-4">
 			<a href="/" class="flex items-center gap-2.5 shrink-0">

@@ -1,8 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import LazyImage from '$lib/components/LazyImage.svelte';
+	import Pagination from '$lib/components/Pagination.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+	let category = $state('Semua');
+	let currentPage = $state(1);
+	const pageSize = 8;
 	let selectedId = $state('');
 	let targetId = $state('');
 	let paymentMethod = $state<'QRIS' | 'EWALLET' | 'VA'>('QRIS');
@@ -10,7 +15,10 @@
 	let errorMsg = $state<string | null>(null);
 	let busy = $state(false);
 
-	let activeId = $derived(selectedId || data.products[0]?.id || '');
+	let filteredProducts = $derived(
+		data.products.filter((p) => category === 'Semua' || p.category === category)
+	);
+	let activeId = $derived(selectedId || filteredProducts[0]?.id || data.products[0]?.id || '');
 	let operator = $derived.by(() => {
 		const c = targetId.replace(/\D/g, '').replace(/^62/, '0').slice(0, 4);
 		if (['0811', '0812', '0813', '0821', '0822', '0852', '0853'].includes(c)) return 'Telkomsel';
@@ -44,15 +52,35 @@
 	<section class="lg:col-span-7 space-y-4">
 		<h1 class="text-2xl font-bold text-slate-900">Produk Digital &amp; PPOB</h1>
 		<p class="text-xs text-slate-500">E-Wallet, Pulsa &amp; Data, dan Token Listrik PLN 24/7.</p>
-		<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-			{#each data.products as p (p.id)}
-				<button type="button" onclick={() => (selectedId = p.id)} class="p-4 rounded-xl border text-left cursor-pointer {activeId === p.id ? 'border-[#0194F3] bg-[#ECF8FF]' : 'border-slate-200 bg-white'}">
-					<div class="text-[11px] font-bold text-[#0194F3]">{p.category}</div>
-					<div class="text-sm font-bold text-slate-900 mt-1">{p.name}</div>
-					<div class="text-sm font-mono font-bold text-[#FF5E1F] mt-2">Rp {(p.basePrice + p.markup).toLocaleString('id-ID')}</div>
+		<div class="flex flex-wrap gap-1.5 text-xs">
+			{#each ['Semua', 'Token & Tagihan', 'E-Wallet', 'Pulsa & Data'] as cat}
+				<button
+					type="button"
+					onclick={() => {
+						category = cat;
+						currentPage = 1;
+					}}
+					class="px-3 py-1.5 rounded-full font-semibold border cursor-pointer {category === cat
+						? 'bg-[#0194F3] border-[#0194F3] text-white'
+						: 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}"
+				>
+					{cat}
 				</button>
 			{/each}
 		</div>
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+			{#each filteredProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize) as p (p.id)}
+				<button type="button" onclick={() => (selectedId = p.id)} class="p-3.5 rounded-xl border text-left cursor-pointer flex items-center gap-3 {activeId === p.id ? 'border-[#0194F3] bg-[#ECF8FF]' : 'border-slate-200 bg-white hover:border-slate-300'}">
+					<LazyImage src={p.img} alt={p.name} class="w-12 h-12 rounded-lg shrink-0 border border-slate-100" />
+					<div class="min-w-0">
+						<div class="text-[11px] font-bold text-[#0194F3]">{p.category}</div>
+						<div class="text-sm font-bold text-slate-900 truncate">{p.name}</div>
+						<div class="text-sm font-mono font-bold text-[#FF5E1F] mt-0.5">Rp {(p.basePrice + p.markup).toLocaleString('id-ID')}</div>
+					</div>
+				</button>
+			{/each}
+		</div>
+		<Pagination totalItems={filteredProducts.length} {pageSize} bind:currentPage />
 	</section>
 
 	<aside class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm h-fit">
