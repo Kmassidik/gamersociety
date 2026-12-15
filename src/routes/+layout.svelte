@@ -31,8 +31,8 @@
 		</div>
 	{/if}
 
-	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#0E56E8] via-[#2674FF] to-[#0E56E8] text-white shadow-md">
-		<!-- Custom diagonal prism wireframe + festive golden accents (Blibli-style) -->
+	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#01204F] via-[#063273] to-[#01204F] text-white shadow-md">
+		<!-- Custom diagonal prism wireframe + Esports Arena motifs matched to logo (#01204F / #03E2FB) -->
 		<svg
 			aria-hidden="true"
 			viewBox="0 0 1440 120"
@@ -41,12 +41,12 @@
 		>
 			<defs>
 				<linearGradient id="gs-beam-1" x1="0%" y1="0%" x2="100%" y2="100%">
-					<stop offset="0%" stop-color="#60A5FA" stop-opacity="0.32" />
-					<stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+					<stop offset="0%" stop-color="#03E2FB" stop-opacity="0.22" />
+					<stop offset="100%" stop-color="#01204F" stop-opacity="0" />
 				</linearGradient>
 				<linearGradient id="gs-beam-2" x1="100%" y1="0%" x2="0%" y2="100%">
-					<stop offset="0%" stop-color="#93C5FD" stop-opacity="0.28" />
-					<stop offset="100%" stop-color="#1E40AF" stop-opacity="0" />
+					<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+					<stop offset="100%" stop-color="#01204F" stop-opacity="0" />
 				</linearGradient>
 				<linearGradient id="gs-gold" x1="0%" y1="0%" x2="100%" y2="100%">
 					<stop offset="0%" stop-color="#FFE066" />
@@ -57,9 +57,9 @@
 			<polygon points="260,0 540,0 380,120 140,120" fill="url(#gs-beam-1)" />
 			<polygon points="520,0 860,0 740,120 420,120" fill="url(#gs-beam-2)" />
 			<polygon points="840,0 1120,0 1240,120 960,120" fill="url(#gs-beam-1)" />
-			<line x1="340" y1="0" x2="220" y2="120" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
-			<line x1="560" y1="0" x2="460" y2="120" stroke="#BAE6FD" stroke-opacity="0.28" stroke-width="1.5" />
-			<line x1="920" y1="0" x2="1040" y2="120" stroke="#93C5FD" stroke-opacity="0.3" stroke-width="1.5" />
+			<line x1="340" y1="0" x2="220" y2="120" stroke="#03E2FB" stroke-opacity="0.3" stroke-width="1.5" />
+			<line x1="560" y1="0" x2="460" y2="120" stroke="#03E2FB" stroke-opacity="0.2" stroke-width="1.5" />
+			<line x1="920" y1="0" x2="1040" y2="120" stroke="#03E2FB" stroke-opacity="0.25" stroke-width="1.5" />
 			<!-- Left gaming motifs: faceted cyan/gold diamond + subtle D-pad -->
 			<g transform="translate(34, 18) rotate(-10)" opacity="0.92">
 				<polygon points="18,0 36,14 18,38 0,14" fill="#38BDF8" />
@@ -102,8 +102,10 @@
 		<!-- Main Blibli-style search bar row -->
 		<div class="relative z-10 max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
 			<a href="/" class="flex items-center gap-2 shrink-0">
-				<span class="w-8 h-8 rounded-xl bg-white text-[#0184F3] font-extrabold text-base flex items-center justify-center shadow-xs">G</span>
-				<span class="font-extrabold text-lg tracking-tight text-white hidden sm:inline">gamersociety<span class="text-[#7DD3FC]">.id</span></span>
+				<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs shrink-0">
+					<img src="/assets/logo-mark.webp" alt="GamerSociety" class="w-full h-full object-contain" />
+				</span>
+				<span class="font-extrabold text-lg tracking-tight text-white hidden sm:inline">GamerSociety<span class="text-[#03E2FB]">.id</span></span>
 			</a>
 
 			<form onsubmit={submitHeaderSearch} class="flex-1 flex items-center bg-white rounded-full p-1 pl-4 shadow-xs">
@@ -163,12 +165,17 @@
 		{@render children()}
 	</div>
 
-	<footer class="bg-[#1B2A4A] text-slate-300 py-10 px-6 text-xs mt-12">
+	<footer class="bg-[#01204F] text-slate-300 py-10 px-6 text-xs mt-12">
 		<div class="max-w-6xl mx-auto space-y-6">
 			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-				<div>
-					<div class="font-bold text-base text-white">gamersociety<span class="text-[#7DD3FC]">.id</span></div>
-					<div class="text-slate-400 mt-1">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
+				<div class="flex items-center gap-3">
+					<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+						<img src="/assets/logo-mark.webp" alt="GamerSociety" loading="lazy" class="w-full h-full object-contain" />
+					</span>
+					<div>
+						<div class="font-bold text-base text-white">GamerSociety<span class="text-[#03E2FB]">.id</span></div>
+						<div class="text-slate-400 mt-0.5">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
+					</div>
 				</div>
 				<div class="flex flex-wrap gap-5">
 					<a href="/ppob" class="hover:text-white">PPOB</a>

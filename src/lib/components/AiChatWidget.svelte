@@ -7,12 +7,14 @@
 <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
 	{#if open}
 		<div class="w-80 rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-xs">
-			<div class="bg-gradient-to-r from-[#0E56E8] to-[#0184F3] px-4 py-3 text-white flex items-center justify-between">
+			<div class="bg-gradient-to-r from-[#01204F] to-[#063273] px-4 py-3 text-white flex items-center justify-between">
 				<div class="flex items-center gap-2">
-					<span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center font-bold">✦</span>
+					<span class="w-8 h-8 rounded-full bg-white p-1 flex items-center justify-center shrink-0">
+						<img src="/assets/logo-mark.webp" alt="GamerSociety AI" class="w-full h-full object-contain" />
+					</span>
 					<div>
 						<div class="font-bold text-sm leading-tight">GamerSociety AI</div>
-						<div class="text-[10px] text-blue-100">Asisten Top Up &amp; Meta</div>
+						<div class="text-[10px] text-[#03E2FB]">Asisten Top Up &amp; Meta</div>
 					</div>
 				</div>
 				<button
@@ -54,11 +56,13 @@
 			type="button"
 			aria-label="GamerSociety AI Chat (Coming Soon)"
 			onclick={() => (open = !open)}
-			class="animate-float relative flex items-center gap-2 pl-3.5 pr-4 py-3 rounded-full bg-gradient-to-r from-[#0E56E8] to-[#0184F3] hover:from-[#0B47C2] hover:to-[#0070D2] text-white shadow-xl cursor-pointer transition"
+			class="animate-float relative flex items-center gap-2 pl-2.5 pr-4 py-2 rounded-full bg-gradient-to-r from-[#01204F] to-[#063273] hover:from-[#01183D] hover:to-[#042659] text-white shadow-xl cursor-pointer transition border border-[#03E2FB]/30"
 		>
-			<span class="text-base leading-none">✦</span>
+			<span class="w-7 h-7 rounded-full bg-white p-0.5 flex items-center justify-center">
+				<img src="/assets/logo-mark.webp" alt="AI" class="w-full h-full object-contain" />
+			</span>
 			<span class="text-xs font-extrabold tracking-tight">AI Chat</span>
-			<span class="px-1.5 py-0.5 rounded-full bg-[#FFB800] text-slate-900 text-[9px] font-extrabold leading-none">Soon</span>
+			<span class="px-1.5 py-0.5 rounded-full bg-[#03E2FB] text-[#01204F] text-[9px] font-extrabold leading-none">Soon</span>
 		</button>
 	</Tooltip>
 </div>
