@@ -80,7 +80,7 @@
 		</div>
 
 		<!-- Sub-header category & quick nav row -->
-		<div class="max-w-6xl mx-auto px-5 pb-2.5 flex items-center justify-between gap-4 text-[11px] overflow-x-auto">
+		<div class="max-w-6xl mx-auto px-5 pb-2.5 flex items-center justify-between gap-4 text-[11px] overflow-x-auto no-scrollbar">
 			<nav aria-label="Navigasi utama" class="flex items-center gap-1.5 shrink-0">
 				{#each navItems as item}
 					{@const active = item.match(page.url.pathname)}

@@ -41,6 +41,12 @@
 
 	const slide = $derived(heroSlides[heroSlide]);
 
+	let railEl: HTMLDivElement | undefined = $state();
+
+	function scrollRail(dir: number) {
+		railEl?.scrollBy({ left: dir * 260, behavior: 'smooth' });
+	}
+
 	function stepSlide(delta: number) {
 		heroSlide = (heroSlide + delta + heroSlides.length) % heroSlides.length;
 	}
@@ -190,32 +196,41 @@
 		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Pembayaran Aman Xendit</span>
 	</section>
 
-	<!-- 3. Horizontal Pill Icon Rail (Sticker Pop WebP) -->
-	<section class="bg-white border border-slate-200/80 rounded-2xl p-2.5 shadow-xs overflow-x-auto">
-		<div class="flex items-center gap-2 min-w-max">
+	<!-- 3. Horizontal Category Icon Rail (Blibli-style, no default scrollbar) -->
+	<section class="relative bg-white border border-slate-200/80 rounded-2xl p-2 shadow-xs">
+		<div bind:this={railEl} class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-12 scroll-smooth">
 			{#each [
-				{ icon: '/assets/icons/rpg-prism.webp', label: 'Tagihan & PPOB', href: '/ppob', promo: false },
-				{ icon: '/assets/icons/diamond-gem.webp', label: 'Diamonds MLBB', href: '/topup/mobile-legends', promo: true },
-				{ icon: '/assets/icons/fps-core.webp', label: 'Valorant VP', href: '/topup/valorant', promo: false },
-				{ icon: '/assets/icons/fps-crate.webp', label: 'Free Fire', href: '/topup/free-fire', promo: true },
-				{ icon: '/assets/icons/moba-weapons.webp', label: 'Meta Build', href: '/meta', promo: false },
-				{ icon: '/assets/icons/game-controller.webp', label: 'Hall Komunitas', href: '/hall', promo: false },
-				{ icon: '/assets/icons/aff-megaphone.webp', label: 'Komisi 10%', href: '/affiliate', promo: true },
-				{ icon: '/assets/icons/battle-pass.webp', label: 'Kreator Pro', href: '/creator/pro', promo: false },
-				{ icon: '/assets/icons/payout-coins.webp', label: 'Tarik Komisi', href: '/creator/withdrawals', promo: false }
+				{ icon: '/assets/icons/game-controller.webp', label: 'Top Up Game', href: '/topup/mobile-legends', promo: true },
+				{ icon: '/assets/icons/payout-coins.webp', label: 'E-Wallet', href: '/ppob', promo: false },
+				{ icon: '/assets/icons/rpg-prism.webp', label: 'Token Listrik', href: '/ppob', promo: false },
+				{ icon: '/assets/icons/fps-core.webp', label: 'Pulsa & Data', href: '/ppob', promo: true },
+				{ icon: '/assets/icons/battle-pass.webp', label: 'Voucher & Pass', href: '/topup/valorant', promo: false },
+				{ icon: '/assets/icons/moba-weapons.webp', label: 'Meta & Build', href: '/meta', promo: false },
+				{ icon: '/assets/icons/moba-shield.webp', label: 'Hall Komunitas', href: '/hall', promo: false },
+				{ icon: '/assets/icons/aff-megaphone.webp', label: 'Affiliate', href: '/affiliate', promo: true },
+				{ icon: '/assets/icons/creator-pro-star.webp', label: 'Kreator Pro', href: '/creator/pro', promo: false }
 			] as item}
 				<a
 					href={item.href}
-					class="relative flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#ECF8FF] transition group shrink-0"
+					class="relative flex items-center gap-2.5 px-3.5 py-2 rounded-xl hover:bg-[#ECF8FF] transition group shrink-0"
 				>
 					{#if item.promo}
-						<span class="absolute -top-1 left-2 px-1.5 py-0.2 rounded bg-rose-500 text-white text-[9px] font-extrabold leading-tight">Promo</span>
+						<span class="absolute top-0.5 left-2.5 px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-extrabold leading-none">Promo</span>
 					{/if}
 					<img src={item.icon} alt={item.label} loading="lazy" decoding="async" class="w-9 h-9 object-contain group-hover:scale-110 transition-transform" />
-					<span class="text-xs font-semibold text-slate-700 group-hover:text-[#0184F3]">{item.label}</span>
+					<span class="text-xs font-semibold text-slate-700 group-hover:text-[#0184F3] whitespace-nowrap">{item.label}</span>
 				</a>
 			{/each}
 		</div>
+		<div class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-white via-white/90 to-transparent rounded-r-2xl"></div>
+		<button
+			type="button"
+			aria-label="Geser kategori ke kanan"
+			onclick={() => scrollRail(1)}
+			class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-sm hover:border-[#0184F3] text-[#0184F3] flex items-center justify-center font-bold cursor-pointer transition"
+		>
+			›
+		</button>
 	</section>
 
 	<!-- 4. Dual Promo Deal Banner (Blibli-style) -->
