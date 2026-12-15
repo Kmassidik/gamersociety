@@ -60,15 +60,15 @@
 				<button
 					type="button"
 					onclick={() => onSelect(p.id)}
-					class="w-44 sm:w-48 shrink-0 bg-white rounded-2xl border border-slate-200/80 hover:border-[#0184F3] hover:shadow-md transition text-left cursor-pointer flex flex-col overflow-hidden group"
+					class="w-44 sm:w-48 shrink-0 bg-transparent text-left cursor-pointer flex flex-col group"
 				>
-					<div class="relative aspect-square w-full bg-slate-100 overflow-hidden">
+					<div class="relative aspect-square w-full rounded-2xl bg-slate-100 overflow-hidden">
 						<LazyImage src={p.img} alt={p.name} class="w-full h-full group-hover:scale-105 transition duration-300" />
 						<div class="absolute bottom-2 left-2 flex items-center gap-1">
 							<span class="px-2 py-0.5 rounded-md bg-[#0055D4]/95 text-white text-[10px] font-bold shadow-xs">{p.saveBadge}</span>
 						</div>
 					</div>
-					<div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
+					<div class="pt-2.5 px-0.5 space-y-1.5 flex-1 flex flex-col justify-between">
 						<div class="space-y-1">
 							<div class="text-xs font-medium text-slate-800 line-clamp-1">{p.gameName ? `${p.gameName} · ${p.name}` : p.name}</div>
 							<div class="flex items-center gap-1.5 flex-wrap">
