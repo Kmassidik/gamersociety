@@ -30,9 +30,15 @@
 		</div>
 	{/if}
 
-	<header class="sticky top-0 z-40 bg-gradient-to-r from-[#0066E5] via-[#0184F3] to-[#0066E5] text-white shadow-md">
+	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#0057D9] via-[#0184F3] to-[#005CE6] text-white shadow-md">
+		<!-- Subtle custom geometric wireframe overlay -->
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute inset-0 opacity-20"
+			style="background-image: radial-gradient(circle at 12% 20%, rgba(125,211,252,0.55) 0%, transparent 32%), radial-gradient(circle at 88% 80%, rgba(255,184,0,0.35) 0%, transparent 28%), linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;"
+		></div>
 		<!-- Top micro utility bar -->
-		<div class="hidden md:block border-b border-white/10">
+		<div class="relative z-10 hidden md:block border-b border-white/10">
 			<div class="max-w-6xl mx-auto px-5 h-7 flex items-center justify-between text-[11px] text-blue-100">
 				<div class="flex items-center gap-4">
 					<a href="/hall" class="hover:text-white transition">Hall Komunitas</a>
@@ -48,7 +54,7 @@
 		</div>
 
 		<!-- Main Blibli-style search bar row -->
-		<div class="max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
+		<div class="relative z-10 max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
 			<a href="/" class="flex items-center gap-2 shrink-0">
 				<span class="w-8 h-8 rounded-xl bg-white text-[#0184F3] font-extrabold text-base flex items-center justify-center shadow-xs">G</span>
 				<span class="font-extrabold text-lg tracking-tight text-white hidden sm:inline">gamersociety<span class="text-[#7DD3FC]">.id</span></span>
@@ -80,7 +86,7 @@
 		</div>
 
 		<!-- Sub-header category & quick nav row -->
-		<div class="max-w-6xl mx-auto px-5 pb-2.5 flex items-center justify-between gap-4 text-[11px] overflow-x-auto no-scrollbar">
+		<div class="relative z-10 max-w-6xl mx-auto px-5 pb-2.5 flex items-center justify-between gap-4 text-[11px] overflow-x-auto no-scrollbar">
 			<nav aria-label="Navigasi utama" class="flex items-center gap-1.5 shrink-0">
 				{#each navItems as item}
 					{@const active = item.match(page.url.pathname)}
