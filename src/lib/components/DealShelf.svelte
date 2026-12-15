@@ -42,7 +42,7 @@
 			<!-- Left vertical spotlight card (Blibli-style) -->
 			<a
 				href={viewAllHref}
-				class="w-40 sm:w-44 shrink-0 rounded-2xl bg-gradient-to-b {spotlightBg} border border-blue-200/60 p-4 flex flex-col justify-between text-center hover:shadow-md transition"
+				class="w-40 sm:w-44 shrink-0 rounded-xl bg-gradient-to-b {spotlightBg} border border-blue-200/60 p-4 flex flex-col justify-between text-center hover:shadow-md transition"
 			>
 				<div class="space-y-1.5">
 					<span class="inline-block px-2.5 py-0.5 rounded-full bg-[#0066E5] text-white text-[10px] font-extrabold">{spotlightBadge}</span>
@@ -62,7 +62,7 @@
 					onclick={() => onSelect(p.id)}
 					class="w-44 sm:w-48 shrink-0 bg-transparent text-left cursor-pointer flex flex-col group"
 				>
-					<div class="relative aspect-square w-full rounded-2xl bg-slate-100 overflow-hidden">
+					<div class="relative aspect-square w-full rounded-lg bg-slate-100 overflow-hidden">
 						<LazyImage src={p.img} alt={p.name} class="w-full h-full group-hover:scale-105 transition duration-300" />
 						<div class="absolute bottom-2 left-2 flex items-center gap-1">
 							<span class="px-2 py-0.5 rounded-md bg-[#0055D4]/95 text-white text-[10px] font-bold shadow-xs">{p.saveBadge}</span>
