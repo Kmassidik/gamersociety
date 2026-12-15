@@ -3,6 +3,7 @@
 	import DealShelf from '$lib/components/DealShelf.svelte';
 	import LazyImage from '$lib/components/LazyImage.svelte';
 	import Pagination from '$lib/components/Pagination.svelte';
+	import ProductCard from '$lib/components/ProductCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -323,33 +324,9 @@
 				Tidak ada produk yang cocok dengan pencarian atau kategori ini.
 			</div>
 		{:else}
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
 				{#each filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize) as p (p.id)}
-					<button
-						type="button"
-						onclick={() => openCheckout(p.id)}
-						class="bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#0194F3] transition text-left cursor-pointer flex flex-col group"
-					>
-						<div class="relative h-40 w-full bg-slate-100 overflow-hidden">
-							<LazyImage src={p.img} alt={p.name} class="w-full h-full group-hover:scale-105 transition duration-300" />
-							<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-[#1B2A4A]/90 text-white text-[11px] font-semibold">{p.gameName ?? p.category}</span>
-							<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-[#FF5E1F] text-white text-[11px] font-bold">{p.saveBadge}</span>
-						</div>
-						<div class="p-3.5 flex-1 flex flex-col justify-between space-y-2 w-full">
-							<div>
-								<div class="text-sm font-bold text-slate-900">{p.name}</div>
-								<div class="text-xs text-[#0194F3] font-medium mt-0.5">{p.ratingLabel}</div>
-							</div>
-							<div class="pt-1">
-								{#if p.oldPrice}
-									<div class="text-xs line-through text-slate-400 font-mono">Rp {p.oldPrice.toLocaleString('id-ID')}</div>
-								{/if}
-								<div class="text-base font-bold font-mono text-[#FF5E1F]">
-									Rp {(p.basePrice + p.markup).toLocaleString('id-ID')}
-								</div>
-							</div>
-						</div>
-					</button>
+					<ProductCard product={p} onSelect={(id) => openCheckout(id)} />
 				{/each}
 			</div>
 			<Pagination totalItems={filtered.length} {pageSize} bind:currentPage />
