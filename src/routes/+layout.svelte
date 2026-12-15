@@ -112,17 +112,38 @@
 	</div>
 
 	<footer class="bg-[#1B2A4A] text-slate-300 py-10 px-6 text-xs mt-12">
-		<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-			<div>
-				<div class="font-bold text-base text-white">gamersociety<span class="text-[#7DD3FC]">.id</span></div>
-				<div class="text-slate-400 mt-1">Pembayaran Resmi Xendit · QRIS · OVO · DANA · ShopeePay · Virtual Account</div>
+		<div class="max-w-6xl mx-auto space-y-6">
+			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+				<div>
+					<div class="font-bold text-base text-white">gamersociety<span class="text-[#7DD3FC]">.id</span></div>
+					<div class="text-slate-400 mt-1">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
+				</div>
+				<div class="flex flex-wrap gap-5">
+					<a href="/ppob" class="hover:text-white">PPOB</a>
+					<a href="/hall" class="hover:text-white">Hall Komunitas</a>
+					<a href="/meta/leaderboard" class="hover:text-white">Leaderboard</a>
+					<a href="/creator/pro" class="hover:text-white">Kreator Pro</a>
+					<a href="/admin" class="hover:text-white">Admin Ops</a>
+				</div>
 			</div>
-			<div class="flex flex-wrap gap-5">
-				<a href="/ppob" class="hover:text-white">PPOB</a>
-				<a href="/hall" class="hover:text-white">Hall Komunitas</a>
-				<a href="/meta/leaderboard" class="hover:text-white">Leaderboard</a>
-				<a href="/creator/pro" class="hover:text-white">Kreator Pro</a>
-				<a href="/admin" class="hover:text-white">Admin Ops</a>
+			<div class="pt-5 border-t border-white/10 flex flex-wrap items-center gap-2">
+				<span class="text-[11px] text-slate-400 mr-1">Metode Pembayaran:</span>
+				<span class="px-2.5 py-1 rounded-lg bg-white flex items-center"><img src="/assets/payments/qris.svg" alt="QRIS" loading="lazy" class="h-4 w-auto" /></span>
+				{#each [
+					{ src: '/assets/payments/dana.webp', alt: 'DANA' },
+					{ src: '/assets/payments/ovo.webp', alt: 'OVO' },
+					{ src: '/assets/payments/gopay.webp', alt: 'GoPay' },
+					{ src: '/assets/payments/shopeepay.webp', alt: 'ShopeePay' },
+					{ src: '/assets/payments/bca.webp', alt: 'BCA' },
+					{ src: '/assets/payments/mandiri.webp', alt: 'Mandiri' },
+					{ src: '/assets/payments/bri.webp', alt: 'BRI' },
+					{ src: '/assets/payments/bni.webp', alt: 'BNI' }
+				] as pm}
+					<span class="px-2 py-1 rounded-lg bg-white flex items-center gap-1.5 text-[10px] font-bold text-slate-700">
+						<img src={pm.src} alt={pm.alt} loading="lazy" class="w-4 h-4 rounded-xs object-contain" />
+						{pm.alt}
+					</span>
+				{/each}
 			</div>
 		</div>
 	</footer>
