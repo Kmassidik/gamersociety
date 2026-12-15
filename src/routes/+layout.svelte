@@ -59,12 +59,28 @@
 			<line x1="340" y1="0" x2="220" y2="120" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
 			<line x1="560" y1="0" x2="460" y2="120" stroke="#BAE6FD" stroke-opacity="0.28" stroke-width="1.5" />
 			<line x1="920" y1="0" x2="1040" y2="120" stroke="#93C5FD" stroke-opacity="0.3" stroke-width="1.5" />
-			<!-- Left golden 4-point star & wavy ribbon -->
-			<path d="M58 14 L67 30 L84 35 L67 43 L62 60 L53 43 L36 37 L53 29 Z" fill="url(#gs-gold)" opacity="0.95" />
-			<path d="M-6 78 C12 66, 22 98, 42 84 C52 77, 56 96, 66 106" fill="none" stroke="url(#gs-gold)" stroke-width="7" stroke-linecap="round" opacity="0.9" />
-			<!-- Right golden orb & zig-zag ribbon -->
-			<circle cx="1418" cy="34" r="22" fill="url(#gs-gold)" opacity="0.92" />
-			<path d="M1352 92 L1366 74 L1378 96 L1394 76 L1406 96" fill="none" stroke="url(#gs-gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+			<!-- Left gaming motifs: faceted cyan/gold diamond + subtle D-pad -->
+			<g transform="translate(34, 18) rotate(-10)" opacity="0.92">
+				<polygon points="18,0 36,14 18,38 0,14" fill="#38BDF8" />
+				<polygon points="18,0 36,14 18,14" fill="#BAE6FD" />
+				<polygon points="18,14 36,14 18,38" fill="#0284C7" />
+			</g>
+			<g transform="translate(8, 72) rotate(12)" opacity="0.88">
+				<rect x="12" y="0" width="12" height="36" rx="3" fill="url(#gs-gold)" />
+				<rect x="0" y="12" width="36" height="12" rx="3" fill="url(#gs-gold)" />
+			</g>
+			<!-- Right gaming motifs: coral-orange lightning bolt + 4-button controller cluster -->
+			<polygon
+				points="1410,12 1388,46 1404,46 1396,74 1424,38 1408,38"
+				fill="#FF5E1F"
+				opacity="0.95"
+			/>
+			<g transform="translate(1344, 72)" opacity="0.9">
+				<circle cx="16" cy="4" r="5" fill="#FFE066" />
+				<circle cx="28" cy="16" r="5" fill="#FF5E1F" />
+				<circle cx="16" cy="28" r="5" fill="#38BDF8" />
+				<circle cx="4" cy="16" r="5" fill="#FFFFFF" />
+			</g>
 		</svg>
 		<!-- Top micro utility bar -->
 		<div class="relative z-10 hidden md:block border-b border-white/10">
