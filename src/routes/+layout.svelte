@@ -30,13 +30,42 @@
 		</div>
 	{/if}
 
-	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#0057D9] via-[#0184F3] to-[#005CE6] text-white shadow-md">
-		<!-- Subtle custom geometric wireframe overlay -->
-		<div
+	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#0E56E8] via-[#2674FF] to-[#0E56E8] text-white shadow-md">
+		<!-- Custom diagonal prism wireframe + festive golden accents (Blibli-style) -->
+		<svg
 			aria-hidden="true"
-			class="pointer-events-none absolute inset-0 opacity-20"
-			style="background-image: radial-gradient(circle at 12% 20%, rgba(125,211,252,0.55) 0%, transparent 32%), radial-gradient(circle at 88% 80%, rgba(255,184,0,0.35) 0%, transparent 28%), linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;"
-		></div>
+			viewBox="0 0 1440 120"
+			preserveAspectRatio="none"
+			class="pointer-events-none absolute inset-0 w-full h-full"
+		>
+			<defs>
+				<linearGradient id="gs-beam-1" x1="0%" y1="0%" x2="100%" y2="100%">
+					<stop offset="0%" stop-color="#60A5FA" stop-opacity="0.32" />
+					<stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+				</linearGradient>
+				<linearGradient id="gs-beam-2" x1="100%" y1="0%" x2="0%" y2="100%">
+					<stop offset="0%" stop-color="#93C5FD" stop-opacity="0.28" />
+					<stop offset="100%" stop-color="#1E40AF" stop-opacity="0" />
+				</linearGradient>
+				<linearGradient id="gs-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+					<stop offset="0%" stop-color="#FFE066" />
+					<stop offset="100%" stop-color="#F59E0B" />
+				</linearGradient>
+			</defs>
+			<!-- Diagonal light-prism facets -->
+			<polygon points="260,0 540,0 380,120 140,120" fill="url(#gs-beam-1)" />
+			<polygon points="520,0 860,0 740,120 420,120" fill="url(#gs-beam-2)" />
+			<polygon points="840,0 1120,0 1240,120 960,120" fill="url(#gs-beam-1)" />
+			<line x1="340" y1="0" x2="220" y2="120" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
+			<line x1="560" y1="0" x2="460" y2="120" stroke="#BAE6FD" stroke-opacity="0.28" stroke-width="1.5" />
+			<line x1="920" y1="0" x2="1040" y2="120" stroke="#93C5FD" stroke-opacity="0.3" stroke-width="1.5" />
+			<!-- Left golden 4-point star & wavy ribbon -->
+			<path d="M58 14 L67 30 L84 35 L67 43 L62 60 L53 43 L36 37 L53 29 Z" fill="url(#gs-gold)" opacity="0.95" />
+			<path d="M-6 78 C12 66, 22 98, 42 84 C52 77, 56 96, 66 106" fill="none" stroke="url(#gs-gold)" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+			<!-- Right golden orb & zig-zag ribbon -->
+			<circle cx="1418" cy="34" r="22" fill="url(#gs-gold)" opacity="0.92" />
+			<path d="M1352 92 L1366 74 L1378 96 L1394 76 L1406 96" fill="none" stroke="url(#gs-gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+		</svg>
 		<!-- Top micro utility bar -->
 		<div class="relative z-10 hidden md:block border-b border-white/10">
 			<div class="max-w-6xl mx-auto px-5 h-7 flex items-center justify-between text-[11px] text-blue-100">
