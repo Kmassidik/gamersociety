@@ -5,12 +5,15 @@
 
 <main class="max-w-4xl mx-auto px-6 py-10 space-y-8">
 	<section class="rounded-2xl bg-gradient-to-r from-[#007CE8] to-[#0194F3] p-7 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-		<div class="space-y-1">
-			<span class="px-2.5 py-0.5 rounded-full bg-white text-[#0194F3] text-xs font-bold">
-				{data.affiliate.isPro ? 'KREATOR PRO AKTIF' : 'PAKET KREATOR PRO'}
-			</span>
-			<h1 class="text-2xl font-bold mt-1">Kreator Pro &amp; Video Hub — Rp 98.000/bln</h1>
-			<p class="text-xs text-blue-100">Badge Pro, prioritas review Meta, grace period 3 hari, dan embed Video Hub YouTube/TikTok.</p>
+		<div class="flex items-center gap-4">
+			<img src="/assets/icons/creator-pro-star.webp" alt="Kreator Pro" loading="lazy" decoding="async" class="w-14 h-14 object-contain shrink-0" />
+			<div class="space-y-1">
+				<span class="px-2.5 py-0.5 rounded-full bg-white text-[#0194F3] text-xs font-bold">
+					{data.affiliate.isPro ? 'KREATOR PRO AKTIF' : 'PAKET KREATOR PRO'}
+				</span>
+				<h1 class="text-2xl font-bold mt-1">Kreator Pro &amp; Video Hub — Rp 98.000/bln</h1>
+				<p class="text-xs text-blue-100">Badge Pro, prioritas review Meta, grace period 3 hari, dan embed Video Hub YouTube/TikTok.</p>
+			</div>
 		</div>
 		<form method="POST" action="?/togglePro">
 			<button type="submit" class="px-5 py-2.5 rounded-xl bg-white text-[#0194F3] text-xs font-bold cursor-pointer">

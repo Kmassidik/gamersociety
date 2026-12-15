@@ -5,7 +5,10 @@
 
 <main class="max-w-5xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
 	<section class="lg:col-span-6 space-y-5">
-		<span class="px-3 py-1 rounded-full bg-[#ECF8FF] text-[#0194F3] text-xs font-bold">Program Affiliate Kreator</span>
+		<div class="flex items-center gap-3">
+			<img src="/assets/icons/aff-megaphone.webp" alt="Affiliate" loading="lazy" decoding="async" class="w-12 h-12 object-contain" />
+			<span class="px-3 py-1 rounded-full bg-[#ECF8FF] text-[#0194F3] text-xs font-bold">Program Affiliate Kreator</span>
+		</div>
 		<h1 class="text-3xl font-bold text-slate-900 tracking-tight">Ubah Konten Game Jadi Komisi s/d 10%</h1>
 		<p class="text-sm text-slate-600">Bagikan link referral unikmu. Setiap top up yang settled otomatis masuk ke append-only commission ledger dan bisa dicairkan via Xendit Payouts.</p>
 		<div class="grid grid-cols-2 gap-3 text-xs">

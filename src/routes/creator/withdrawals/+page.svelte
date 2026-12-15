@@ -5,7 +5,10 @@
 
 <main class="max-w-4xl mx-auto px-6 py-10 space-y-8">
 	<div class="flex items-center justify-between">
-		<h1 class="text-2xl font-bold text-slate-900">Pencairan &amp; Rekening Komisi</h1>
+		<div class="flex items-center gap-3">
+			<img src="/assets/icons/payout-coins.webp" alt="Pencairan" loading="lazy" decoding="async" class="w-11 h-11 object-contain" />
+			<h1 class="text-2xl font-bold text-slate-900">Pencairan &amp; Rekening Komisi</h1>
+		</div>
 		<a href="/creator/withdrawals/new" class="px-4 py-2 rounded-xl bg-[#0194F3] text-white text-xs font-bold">+ Tarik Komisi</a>
 	</div>
 

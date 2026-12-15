@@ -182,6 +182,35 @@
 		</div>
 	</section>
 
+	<!-- Sticker Pop Quick-Pick Icons -->
+	<section class="space-y-3">
+		<div class="flex items-center justify-between">
+			<h2 class="text-sm font-bold text-slate-900">Kategori &amp; Akses Cepat</h2>
+			<span class="text-[11px] text-slate-400 font-medium">Sticker Pop WebP Icons</span>
+		</div>
+		<div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5">
+			{#each [
+				{ icon: '/assets/icons/diamond-gem.webp', label: 'Diamonds', href: '/topup/mobile-legends' },
+				{ icon: '/assets/icons/moba-shield.webp', label: 'MOBA', href: '/topup/mobile-legends' },
+				{ icon: '/assets/icons/moba-weapons.webp', label: 'Meta Build', href: '/meta' },
+				{ icon: '/assets/icons/fps-crate.webp', label: 'Supply Crate', href: '/topup/free-fire' },
+				{ icon: '/assets/icons/fps-core.webp', label: 'Valorant VP', href: '/topup/valorant' },
+				{ icon: '/assets/icons/fps-crosshair.webp', label: 'Shooter', href: '/topup/valorant' },
+				{ icon: '/assets/icons/rpg-prism.webp', label: 'PPOB', href: '/ppob' },
+				{ icon: '/assets/icons/battle-pass.webp', label: 'Battle Pass', href: '/creator/pro' },
+				{ icon: '/assets/icons/game-controller.webp', label: 'Komunitas', href: '/hall' }
+			] as item}
+				<a
+					href={item.href}
+					class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-white border border-slate-200/80 hover:border-[#0194F3] hover:bg-[#ECF8FF]/40 transition group"
+				>
+					<img src={item.icon} alt={item.label} loading="lazy" decoding="async" class="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-200" />
+					<span class="text-[11px] font-semibold text-slate-700 group-hover:text-[#0194F3] text-center leading-tight">{item.label}</span>
+				</a>
+			{/each}
+		</div>
+	</section>
+
 	<!-- Ongoing Promotions Banner -->
 	<section class="space-y-3">
 		<h2 class="text-lg font-bold text-slate-900">Ongoing Promotions</h2>
