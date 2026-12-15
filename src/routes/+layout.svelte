@@ -101,9 +101,14 @@
 
 		<!-- Main Blibli-style search bar row -->
 		<div class="relative z-10 max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
-			<a href="/" class="flex items-center shrink-0 rounded-xl bg-white px-2.5 py-1.5 shadow-sm hover:opacity-95 transition">
-				<img src="/assets/logo-header.webp" alt="GamerSociety.id" class="h-8 w-auto object-contain hidden sm:block" />
-				<img src="/assets/logo-mark.webp" alt="GamerSociety.id" class="h-8 w-8 object-contain sm:hidden" />
+			<a href="/" class="flex items-center gap-2.5 shrink-0 hover:opacity-95 transition">
+				<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0">
+					<img src="/assets/logo-mark.webp" alt="Gamer Society" class="w-full h-full object-contain" />
+				</span>
+				<span class="hidden sm:flex flex-col leading-[1.05] font-extrabold tracking-tight">
+					<span class="text-[15px] text-white">Gamer</span>
+					<span class="text-[15px] text-[#03E2FB]">Society</span>
+				</span>
 			</a>
 
 			<form onsubmit={submitHeaderSearch} class="flex-1 flex items-center bg-white rounded-full p-1 pl-4 shadow-xs">
@@ -167,8 +172,14 @@
 		<div class="max-w-6xl mx-auto space-y-6">
 			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 				<div class="space-y-2">
-					<a href="/" class="inline-flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-xs">
-						<img src="/assets/logo-header.webp" alt="Gamer Society" loading="lazy" class="h-7 w-auto object-contain" />
+					<a href="/" class="inline-flex items-center gap-2.5">
+						<span class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs shrink-0">
+							<img src="/assets/logo-mark.webp" alt="Gamer Society" loading="lazy" class="w-full h-full object-contain" />
+						</span>
+						<span class="flex flex-col leading-[1.05] font-extrabold tracking-tight">
+							<span class="text-sm text-white">Gamer</span>
+							<span class="text-sm text-[#03E2FB]">Society</span>
+						</span>
 					</a>
 					<div class="text-slate-400">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
 				</div>
