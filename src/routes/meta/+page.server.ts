@@ -3,10 +3,24 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const game = url.searchParams.get('game') ?? 'Semua';
+	const role = url.searchParams.get('role') ?? 'Semua';
+	const patch = url.searchParams.get('patch') ?? 'Semua';
 	const db = readDb();
+	const published = db.metaBuilds.filter((m) => m.status === 'published');
+	const roles = ['Semua', ...new Set(published.map((m) => m.role))];
+	const patches = ['Semua', ...new Set(published.map((m) => m.patch))];
 	return {
 		game,
-		builds: db.metaBuilds.filter((m) => m.status === 'published' && (game === 'Semua' || m.game === game))
+		role,
+		patch,
+		roles,
+		patches,
+		builds: published.filter(
+			(m) =>
+				(game === 'Semua' || m.game === game) &&
+				(role === 'Semua' || m.role === role) &&
+				(patch === 'Semua' || m.patch === patch)
+		)
 	};
 };
 

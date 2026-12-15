@@ -9,6 +9,22 @@
 		<div class="text-xs font-bold text-[#0194F3]">{data.thread.game} · @{data.thread.author}</div>
 		<h1 class="text-xl font-bold text-slate-900">{data.thread.title}</h1>
 		<p class="text-sm text-slate-700 leading-relaxed">{data.thread.body}</p>
+		{#if data.thread.mediaUrl}
+			<img src={data.thread.mediaUrl} alt={data.thread.title} class="rounded-xl max-h-96 object-cover border border-slate-100" />
+		{/if}
+		<div class="flex items-center gap-2 pt-3 border-t border-slate-100 text-xs">
+			<form method="POST" action="?/vote" class="inline">
+				<input type="hidden" name="delta" value="1" />
+				<button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 font-semibold cursor-pointer">▲ {data.thread.votes}</button>
+			</form>
+			<form method="POST" action="?/vote" class="inline">
+				<input type="hidden" name="delta" value="-1" />
+				<button type="submit" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 cursor-pointer">▼</button>
+			</form>
+			<form method="POST" action="?/report" class="ml-auto">
+				<button type="submit" class="text-[11px] text-slate-400 hover:text-red-600 cursor-pointer">Laporkan</button>
+			</form>
+		</div>
 	</article>
 
 	<section class="space-y-3">

@@ -15,6 +15,26 @@
 		</div>
 	</div>
 
+	<form method="GET" class="flex flex-wrap items-center gap-2 text-xs bg-slate-50 border border-slate-200 rounded-2xl p-3">
+		<select name="game" value={data.game} class="rounded-xl bg-white border border-slate-200 px-3 py-1.5 font-semibold">
+			<option value="Semua">Semua Game</option>
+			<option value="Mobile Legends">Mobile Legends</option>
+			<option value="Valorant">Valorant</option>
+			<option value="Free Fire">Free Fire</option>
+		</select>
+		<select name="role" value={data.role} class="rounded-xl bg-white border border-slate-200 px-3 py-1.5 font-semibold">
+			{#each data.roles as r}
+				<option value={r}>{r === 'Semua' ? 'Semua Role' : r}</option>
+			{/each}
+		</select>
+		<select name="patch" value={data.patch} class="rounded-xl bg-white border border-slate-200 px-3 py-1.5 font-semibold">
+			{#each data.patches as p}
+				<option value={p}>{p === 'Semua' ? 'Semua Patch' : `Patch ${p}`}</option>
+			{/each}
+		</select>
+		<button type="submit" class="px-4 py-1.5 rounded-xl bg-[#0194F3] text-white font-bold cursor-pointer">Filter</button>
+	</form>
+
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 		{#each data.builds as m (m.id)}
 			<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">

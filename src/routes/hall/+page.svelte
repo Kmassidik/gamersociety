@@ -14,6 +14,12 @@
 			</div>
 		</div>
 
+		<div class="flex flex-wrap gap-1.5 text-xs">
+			{#each ['Semua', 'Mobile Legends', 'Valorant', 'Free Fire'] as g}
+				<a href="/hall?game={encodeURIComponent(g)}&sort={data.sort}" class="px-3 py-1 rounded-full font-semibold border {data.game === g ? 'bg-[#ECF8FF] border-[#0194F3] text-[#0194F3]' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}">{g}</a>
+			{/each}
+		</div>
+
 		<div class="space-y-3">
 			{#each data.threads as t (t.id)}
 				<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2.5">
@@ -23,6 +29,9 @@
 					</div>
 					<a href="/hall/{t.id}" class="block text-base font-bold text-slate-900 hover:text-[#0194F3]">{t.title}</a>
 					<p class="text-xs text-slate-600 line-clamp-2">{t.body}</p>
+					{#if t.mediaUrl}
+						<img src={t.mediaUrl} alt={t.title} class="rounded-xl max-h-56 object-cover border border-slate-100" />
+					{/if}
 					<div class="flex items-center gap-3 pt-2 border-t border-slate-100 text-xs">
 						<form method="POST" action="?/vote" class="inline">
 							<input type="hidden" name="id" value={t.id} />
@@ -46,7 +55,7 @@
 	</section>
 
 	<aside class="lg:col-span-4">
-		<form method="POST" action="?/create" class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs sticky top-20 text-xs">
+		<form method="POST" action="?/create" enctype="multipart/form-data" class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs sticky top-20 text-xs">
 			<h2 class="text-sm font-bold">Buat Thread Diskusi</h2>
 			<select name="game" class="w-full rounded-xl bg-slate-50 border border-slate-200 p-2.5">
 				<option>Mobile Legends</option>
@@ -55,6 +64,10 @@
 			</select>
 			<input name="title" required placeholder="Judul diskusi..." class="w-full rounded-xl bg-slate-50 border border-slate-200 p-2.5" />
 			<textarea name="body" required rows="4" placeholder="Tulis pertanyaan atau taktikmu..." class="w-full rounded-xl bg-slate-50 border border-slate-200 p-2.5"></textarea>
+			<label class="block text-[11px] text-slate-500">
+				Lampiran Gambar (opsional, maks 5 MB)
+				<input type="file" name="media" accept="image/*" class="mt-1 block w-full text-[11px] text-slate-600" />
+			</label>
 			<button type="submit" class="w-full py-2.5 rounded-xl bg-[#0194F3] text-white font-bold cursor-pointer">Publikasikan Thread</button>
 		</form>
 	</aside>

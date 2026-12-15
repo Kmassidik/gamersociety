@@ -6,7 +6,7 @@
 <main class="max-w-6xl mx-auto px-6 py-10 space-y-8">
 	<div class="flex items-center justify-between">
 		<div>
-			<div class="text-xs font-bold text-[#0194F3] uppercase">Role Aktif: {data.role}</div>
+			<div class="text-xs font-bold text-[#0194F3] uppercase">Admin &amp; Supplier Operations</div>
 			<h1 class="text-2xl font-bold text-slate-900">Admin &amp; Pluggable Supplier Dashboard</h1>
 		</div>
 	</div>
@@ -128,6 +128,51 @@
 					{/each}
 				</div>
 			{/if}
+
+			<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 text-xs">
+				<h2 class="text-sm font-bold">Katalog Produk &amp; Markup ({data.products.length})</h2>
+				<div class="space-y-2 max-h-60 overflow-y-auto">
+					{#each data.products as p}
+						<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+							<div>
+								<div class="font-bold text-slate-900">{p.name} <span class="text-slate-400 font-normal">({p.category})</span></div>
+								<div class="text-slate-500 font-mono">Base Rp {p.basePrice.toLocaleString('id-ID')} + Markup Rp {p.markup.toLocaleString('id-ID')}</div>
+							</div>
+							<form method="POST" action="?/toggleProduct">
+								<input type="hidden" name="productId" value={p.id} />
+								<button type="submit" class="px-3 py-1 rounded-lg font-bold cursor-pointer {p.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-200 text-slate-600'}">
+									{p.active ? 'Aktif' : 'Nonaktif'}
+								</button>
+							</form>
+						</div>
+					{/each}
+				</div>
+				<form method="POST" action="?/addProduct" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
+					<input name="name" required placeholder="Nama produk..." class="rounded-lg bg-slate-50 border border-slate-200 p-2" />
+					<select name="kind" class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+						<option value="topup">Top Up</option>
+						<option value="ppob">PPOB</option>
+					</select>
+					<input name="basePrice" type="number" value="25000" required placeholder="Base Price" class="rounded-lg bg-slate-50 border border-slate-200 p-2 font-mono" />
+					<input name="markup" type="number" value="1500" required placeholder="Markup" class="rounded-lg bg-slate-50 border border-slate-200 p-2 font-mono" />
+					<button type="submit" class="col-span-2 sm:col-span-4 py-2 rounded-lg bg-[#0194F3] text-white font-bold cursor-pointer">+ Tambah Produk</button>
+				</form>
+			</div>
+
+			<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 text-xs">
+				<h2 class="text-sm font-bold">Manajemen User</h2>
+				<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+					<div>
+						<div class="font-bold text-slate-900">{data.profile.name} <span class="text-slate-500 font-normal">@{data.profile.handle}</span></div>
+						<div class="text-slate-500 uppercase text-[10px]">{(data.profile as { banned?: boolean }).banned ? 'BANNED' : 'AKTIF'}</div>
+					</div>
+					<form method="POST" action="?/toggleBanUser">
+						<button type="submit" class="px-3 py-1 rounded-lg font-bold cursor-pointer {(data.profile as { banned?: boolean }).banned ? 'bg-emerald-600 text-white' : 'bg-red-50 text-red-700 border border-red-200'}">
+							{(data.profile as { banned?: boolean }).banned ? 'Unban' : 'Ban'}
+						</button>
+					</form>
+				</div>
+			</div>
 		</section>
 	</div>
 </main>

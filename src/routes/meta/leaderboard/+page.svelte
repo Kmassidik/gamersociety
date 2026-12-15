@@ -4,7 +4,18 @@
 </script>
 
 <main class="max-w-3xl mx-auto px-6 py-10 space-y-6">
-	<h1 class="text-2xl font-bold text-slate-900">Leaderboard Kontributor Meta</h1>
+	<div class="flex flex-wrap items-center justify-between gap-3">
+		<h1 class="text-2xl font-bold text-slate-900">Leaderboard Kontributor Meta</h1>
+		<div class="flex gap-1.5 text-xs">
+			{#each [
+				{ id: 'weekly', label: 'Mingguan' },
+				{ id: 'monthly', label: 'Bulanan' },
+				{ id: 'all', label: 'All-Time' }
+			] as tab}
+				<a href="/meta/leaderboard?period={tab.id}" class="px-3 py-1.5 rounded-full font-semibold {data.period === tab.id ? 'bg-[#0194F3] text-white' : 'bg-slate-100 text-slate-600'}">{tab.label}</a>
+			{/each}
+		</div>
+	</div>
 	<div class="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100">
 		{#each data.rows as r, idx}
 			<div class="px-5 py-4 flex items-center justify-between text-xs">

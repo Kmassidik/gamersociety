@@ -20,7 +20,7 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0
-RUN useradd -r -u 1001 gs
+RUN useradd -r -u 1001 gs && mkdir -p /app/data && chown -R gs:gs /app/data
 COPY --from=build --chown=gs:gs /app/build ./build
 COPY --from=build --chown=gs:gs /app/package.json ./
 COPY --from=build --chown=gs:gs /app/node_modules ./node_modules
