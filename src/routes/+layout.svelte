@@ -85,7 +85,7 @@
 		</svg>
 		<!-- Top micro utility bar -->
 		<div class="relative z-10 hidden md:block border-b border-white/10">
-			<div class="max-w-6xl mx-auto px-5 h-7 flex items-center justify-between text-[11px] text-blue-100">
+			<div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between text-[11px] text-blue-100">
 				<div class="flex items-center gap-4">
 					<a href="/hall" class="hover:text-white transition">Hall Komunitas</a>
 					<a href="/meta" class="hover:text-white transition">Meta &amp; Build</a>
@@ -100,7 +100,7 @@
 		</div>
 
 		<!-- Main Blibli-style search bar row -->
-		<div class="relative z-10 max-w-6xl mx-auto px-5 py-2.5 flex items-center gap-3 sm:gap-5">
+		<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-4 sm:gap-6">
 			<a href="/" class="flex items-center gap-2.5 shrink-0 hover:opacity-95 transition">
 				<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0">
 					<img src="/assets/logo-mark.webp" alt="Gamer Society" class="w-full h-full object-contain" />
@@ -137,7 +137,7 @@
 		</div>
 
 		<!-- Sub-header category & quick nav row -->
-		<div class="relative z-10 max-w-6xl mx-auto px-5 pb-2.5 flex items-center justify-between gap-4 text-[11px] overflow-x-auto no-scrollbar">
+		<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-3 flex items-center justify-between gap-4 text-[11px] overflow-x-auto no-scrollbar">
 			<nav aria-label="Navigasi utama" class="flex items-center gap-1.5 shrink-0">
 				{#each navItems as item}
 					{@const active = item.match(page.url.pathname)}
