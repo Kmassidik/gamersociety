@@ -1,9 +1,14 @@
 <script lang="ts">
 	import Pagination from '$lib/components/Pagination.svelte';
+	import { readStorage, writeStorage } from '$lib/utils/storage';
 	import type { ActionData, PageData } from './$types';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
-	let prodPage = $state(1);
+	let prodPage = $state(readStorage('gs_admin_prod_page', 1));
 	const prodPageSize = 8;
+
+	$effect(() => {
+		writeStorage('gs_admin_prod_page', prodPage);
+	});
 </script>
 
 <main class="max-w-6xl mx-auto px-6 py-10 space-y-8">

@@ -1,18 +1,22 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import DealShelf from '$lib/components/DealShelf.svelte';
 	import LazyImage from '$lib/components/LazyImage.svelte';
 	import Pagination from '$lib/components/Pagination.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
+	import QuickCheckoutModal from '$lib/components/QuickCheckoutModal.svelte';
+	import { readStorage, writeStorage } from '$lib/utils/storage';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 
-	let activeCat = $state('Semua');
-	let query = $state('');
+	let activeCat = $state(readStorage('gs_home_category', 'Semua'));
 	let currentPage = $state(1);
 	const pageSize = 12;
 	let heroSlide = $state(0);
+
+	$effect(() => {
+		writeStorage('gs_home_category', activeCat);
+	});
 
 	const heroSlides = [
 		{
@@ -53,76 +57,18 @@
 		heroSlide = (heroSlide + delta + heroSlides.length) % heroSlides.length;
 	}
 	let modalProductId = $state<string | null>(null);
-	let targetId = $state('');
-	let targetZone = $state('');
-	let paymentMethod = $state<'QRIS' | 'EWALLET' | 'VA'>('QRIS');
-	let promoCode = $state('');
-	let referralCode = $state('');
-	let submitting = $state(false);
-	let errorMsg = $state<string | null>(null);
-
-	$effect(() => {
-		if (data.refCode && !referralCode) referralCode = data.refCode;
-	});
+	let modalPromo = $state('');
 
 	let filtered = $derived(
-		data.products.filter(
-			(p) =>
-				(activeCat === 'Semua' || p.category === activeCat) &&
-				`${p.name} ${p.gameName ?? ''} ${p.category}`.toLowerCase().includes(query.toLowerCase())
-		)
+		data.products.filter((p) => activeCat === 'Semua' || p.category === activeCat)
 	);
 	let selected = $derived(data.products.find((p) => p.id === modalProductId) ?? null);
-	let subtotal = $derived(selected ? selected.basePrice + selected.markup : 0);
-	let discount = $derived(
-		promoCode.trim().toUpperCase() === 'HEMATDIGITAL' && subtotal >= 20000
-			? Math.min(Math.floor(subtotal * 0.15), 25000)
-			: 0
-	);
-	let fee = $derived.by(() => {
-		const net = Math.max(0, subtotal - discount);
-		if (paymentMethod === 'QRIS') return Math.ceil(net * 0.007);
-		if (paymentMethod === 'EWALLET') return Math.ceil(net * 0.015);
-		return 4000;
-	});
-	let total = $derived(Math.max(0, subtotal - discount) + fee);
 
-	function openCheckout(id: string, presetPromo?: string) {
+	function openCheckout(id: string, presetPromo = '') {
 		modalProductId = id;
-		if (presetPromo) promoCode = presetPromo;
-		errorMsg = null;
-	}
-
-	async function submitOrder() {
-		if (!selected) return;
-		submitting = true;
-		errorMsg = null;
-		try {
-			const res = await fetch('/api/orders', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					productId: selected.id,
-					targetId,
-					targetZone: selected.requiresZone ? targetZone : undefined,
-					paymentMethod,
-					promoCode: promoCode.trim() || undefined,
-					referralCode: referralCode.trim() || undefined,
-					idempotencyKey: `web_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
-				})
-			});
-			const json = await res.json();
-			if (!res.ok) throw new Error(json.error || 'Gagal membuat pesanan');
-			await goto(`/orders/${json.order.id}`);
-		} catch (e) {
-			errorMsg = e instanceof Error ? e.message : 'Terjadi kesalahan';
-		} finally {
-			submitting = false;
-		}
+		modalPromo = presetPromo;
 	}
 </script>
-
-<svelte:window onkeydown={(e) => e.key === 'Escape' && (modalProductId = null)} />
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
 	<!-- 1. Blibli-Style Hero Carousel -->
@@ -334,70 +280,4 @@
 	</section>
 </main>
 
-<!-- Accessible White/Blue Checkout Dialog -->
-{#if selected}
-	<div role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-		<div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200">
-			<div class="flex items-start justify-between pb-3 border-b border-slate-100">
-				<div>
-					<div class="text-xs font-bold text-[#0194F3] uppercase">Checkout Xendit</div>
-					<h3 class="font-bold text-base text-slate-900 mt-0.5">{selected.gameName ? `${selected.gameName} — ${selected.name}` : selected.name}</h3>
-				</div>
-				<button type="button" onclick={() => (modalProductId = null)} aria-label="Tutup" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">✕</button>
-			</div>
-
-			{#if errorMsg}
-				<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">{errorMsg}</div>
-			{/if}
-
-			<div class="grid grid-cols-3 gap-2.5 text-xs">
-				<label class="space-y-1 {selected.requiresZone ? 'col-span-2' : 'col-span-3'}">
-					<span class="font-semibold text-slate-700">{selected.kind === 'ppob' ? 'Nomor HP / ID Meter' : 'User ID Pemain'}</span>
-					<input bind:value={targetId} placeholder={selected.kind === 'ppob' ? '081234567890' : '123456789'} class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 font-mono outline-none focus:bg-white focus:border-[#0194F3]" />
-				</label>
-				{#if selected.requiresZone}
-					<label class="space-y-1">
-						<span class="font-semibold text-slate-700">Zone</span>
-						<input bind:value={targetZone} placeholder="2024" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 font-mono outline-none focus:bg-white focus:border-[#0194F3]" />
-					</label>
-				{/if}
-			</div>
-
-			<div class="grid grid-cols-3 gap-2 text-xs font-bold">
-				{#each [
-					{ id: 'QRIS', label: 'QRIS 0.7%' },
-					{ id: 'EWALLET', label: 'E-Wallet' },
-					{ id: 'VA', label: 'VA 4rb' }
-				] as m}
-					<button
-						type="button"
-						onclick={() => (paymentMethod = m.id as 'QRIS' | 'EWALLET' | 'VA')}
-						class="py-2.5 rounded-xl border cursor-pointer {paymentMethod === m.id
-							? 'bg-[#ECF8FF] border-[#0194F3] text-[#0194F3]'
-							: 'bg-slate-50 border-slate-200 text-slate-600'}"
-					>
-						{m.label}
-					</button>
-				{/each}
-			</div>
-
-			<div class="grid grid-cols-2 gap-2 text-xs">
-				<input bind:value={promoCode} placeholder="Promo: HEMATDIGITAL" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 uppercase font-mono outline-none focus:border-[#0194F3]" />
-				<input bind:value={referralCode} placeholder="Referral: DINDA10" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 uppercase font-mono outline-none focus:border-[#0194F3]" />
-			</div>
-
-			<div class="bg-slate-50 rounded-xl p-4 text-xs space-y-1.5 border border-slate-200">
-				<div class="flex justify-between text-slate-600"><span>Harga Produk</span><span class="font-mono font-semibold text-slate-900">Rp {subtotal.toLocaleString('id-ID')}</span></div>
-				{#if discount > 0}
-					<div class="flex justify-between text-emerald-600 font-semibold"><span>Diskon HEMATDIGITAL</span><span class="font-mono">-Rp {discount.toLocaleString('id-ID')}</span></div>
-				{/if}
-				<div class="flex justify-between text-slate-600"><span>Biaya Xendit</span><span class="font-mono font-semibold text-slate-900">Rp {fee.toLocaleString('id-ID')}</span></div>
-				<div class="flex justify-between font-bold text-sm pt-2 border-t border-slate-200"><span>Total Bayar</span><span class="font-mono text-[#FF5E1F]">Rp {total.toLocaleString('id-ID')}</span></div>
-			</div>
-
-			<button type="button" disabled={submitting || !targetId.trim()} onclick={submitOrder} class="w-full py-3 rounded-xl bg-[#0194F3] hover:bg-[#007CE8] disabled:opacity-40 text-white font-bold text-xs cursor-pointer">
-				{submitting ? 'Membuat Invoice Xendit...' : 'Bayar via Xendit'}
-			</button>
-		</div>
-	</div>
-{/if}
+<QuickCheckoutModal product={selected} initialPromo={modalPromo} onClose={() => (modalProductId = null)} />

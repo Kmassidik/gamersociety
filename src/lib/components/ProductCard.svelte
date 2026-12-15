@@ -1,5 +1,6 @@
 <script lang="ts">
 	import LazyImage from '$lib/components/LazyImage.svelte';
+	import Tooltip from '$lib/components/Tooltip.svelte';
 	import type { Product } from '$lib/server/jsonDb';
 
 	let {
@@ -39,7 +40,9 @@
 				<span class="px-1.5 py-0.5 bg-rose-50 text-rose-600 text-[10px] font-extrabold">{discPct}%</span>
 			</div>
 			<div class="flex items-center gap-1 pt-0.5">
-				<span class="px-1.5 py-0.5 border border-emerald-500/70 text-emerald-700 text-[10px] font-semibold leading-none">Resmi</span>
+				<Tooltip text="Distributor resmi — proses otomatis < 30 detik, auto-refund jika >15 menit">
+					<span class="px-1.5 py-0.5 border border-emerald-500/70 text-emerald-700 text-[10px] font-semibold leading-none">Resmi</span>
+				</Tooltip>
 				<span class="px-1.5 py-0.5 border border-emerald-500/70 text-emerald-700 text-[10px] font-semibold leading-none">Instan</span>
 			</div>
 		</div>

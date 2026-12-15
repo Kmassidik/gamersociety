@@ -2,15 +2,22 @@
 	import { goto } from '$app/navigation';
 	import LazyImage from '$lib/components/LazyImage.svelte';
 	import Pagination from '$lib/components/Pagination.svelte';
+	import { readStorage, writeStorage } from '$lib/utils/storage';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-	let category = $state('Semua');
+	let category = $state(readStorage('gs_ppob_category', 'Semua'));
 	let currentPage = $state(1);
 	const pageSize = 8;
 	let selectedId = $state('');
 	let targetId = $state('');
-	let paymentMethod = $state<'QRIS' | 'EWALLET' | 'VA'>('QRIS');
+	let paymentMethod = $state<'QRIS' | 'EWALLET' | 'VA'>(
+		readStorage<{ paymentMethod: 'QRIS' | 'EWALLET' | 'VA' }>('gs_checkout_prefs', { paymentMethod: 'QRIS' }).paymentMethod
+	);
+
+	$effect(() => {
+		writeStorage('gs_ppob_category', category);
+	});
 	let promoCode = $state('');
 	let errorMsg = $state<string | null>(null);
 	let busy = $state(false);
