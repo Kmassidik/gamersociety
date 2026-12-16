@@ -105,7 +105,7 @@
 		</div>
 
 		<!-- Main Blibli-style search bar row -->
-		<div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-4 sm:gap-6">
+		<div class="relative z-30 max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-4 sm:gap-6">
 			<a href="/" class="flex items-center gap-2.5 shrink-0 hover:opacity-95 transition">
 				<span class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0">
 					<img src="/assets/logo-mark.webp" alt="Gamer Society" class="w-full h-full object-contain" />
