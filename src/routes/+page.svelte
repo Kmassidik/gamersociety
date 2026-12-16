@@ -54,9 +54,9 @@
 <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
 	<!-- 1. Blibli-Style Hero Carousel -->
 	<section class="relative">
-		<div class="relative rounded-2xl overflow-hidden aspect-[16/7] sm:aspect-[16/6] bg-[#01204F] shadow-md">
+		<div class="relative rounded-2xl overflow-hidden aspect-[16/9] max-h-[460px] mx-auto bg-[#0073FF] shadow-md">
 			<a href={slide.href} class="block w-full h-full">
-				<img src={slide.img} alt={slide.title} class="w-full h-full object-cover object-center" />
+				<img src={slide.img} alt={slide.title} class="w-full h-full object-contain" />
 			</a>
 
 			<!-- Prev / Next circular buttons -->
