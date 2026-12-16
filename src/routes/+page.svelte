@@ -185,20 +185,25 @@
 	<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 		<button
 			type="button"
-			onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
-			class="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-36 p-6 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center border border-blue-400/30 group"
+			onclick={() => openCheckout(data.products[0]?.id ?? 'mlbb_86', 'HEMATDIGITAL')}
+			class="lg:col-span-7 relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#01204F] via-[#063273] to-[#0284C7] min-h-36 p-6 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center justify-between gap-4 group"
 		>
-			<LazyImage src="/assets/promo-cuan.webp" alt="Tengah Bulan Cuan" class="absolute inset-0 w-full h-full group-hover:scale-[1.02] transition duration-500" />
-			<div class="relative z-10 space-y-1.5 max-w-[65%]">
-				<span class="inline-block px-2.5 py-0.5 rounded bg-[#FFB800] text-slate-900 text-[10px] font-extrabold uppercase shadow-xs">Tengah Bulan Cuan</span>
-				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight drop-shadow-xs">DISKON 15% TOP UP &amp; PPOB</h2>
-				<p class="text-xs text-blue-50">Pakai kode <strong class="font-mono text-white">HEMATDIGITAL</strong> · Ekstra Hemat s.d Rp 25.000</p>
+			<div class="relative z-10 space-y-2 max-w-[68%]">
+				<span class="inline-block px-2.5 py-0.5 rounded bg-[#FFB800] text-[#01204F] text-[10px] font-extrabold uppercase tracking-wide">Tengah Bulan Cuan</span>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-white">DISKON 15% TOP UP &amp; PPOB</h2>
+				<p class="text-xs text-blue-100">Pakai kode <strong class="font-mono text-[#03E2FB]">HEMATDIGITAL</strong> · Ekstra Hemat s.d Rp 25.000</p>
 			</div>
+			<img
+				src="/assets/promo-cuan.webp"
+				alt="Tengah Bulan Cuan"
+				loading="lazy"
+				class="hidden sm:block w-36 h-24 object-cover rounded-xl border border-white/20 shadow-md shrink-0 group-hover:scale-105 transition"
+			/>
 		</button>
 
 		<button
 			type="button"
-			onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
+			onclick={() => openCheckout(data.products[0]?.id ?? 'mlbb_86', 'HEMATDIGITAL')}
 			class="lg:col-span-5 rounded-2xl bg-gradient-to-r from-[#0F766E] to-[#14B8A6] p-5 text-left text-white shadow-sm hover:shadow-md transition cursor-pointer flex items-center justify-between gap-4"
 		>
 			<div class="space-y-1">
@@ -209,7 +214,7 @@
 					<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-extrabold">15%</span>
 				</div>
 			</div>
-			<LazyImage src="/assets/mlbb.jpg" alt="Mobile Legends 86 Diamonds" class="w-20 h-20 rounded-xl shrink-0 border-2 border-white/40" />
+			<img src="/assets/games/mlbb.webp" alt="Mobile Legends 86 Diamonds" loading="lazy" class="w-20 h-20 rounded-xl shrink-0 border-2 border-white/40 object-cover" />
 		</button>
 	</section>
 
