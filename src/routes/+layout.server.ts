@@ -1,16 +1,25 @@
 import type { LayoutServerLoad } from './$types';
 
+function resolveAvatar(meta: Record<string, unknown> | undefined): string | null {
+	if (typeof meta?.avatar_url === 'string') return meta.avatar_url;
+	if (typeof meta?.picture === 'string') return meta.picture;
+	return null;
+}
+
+function resolveName(meta: Record<string, unknown> | undefined, email: string): string {
+	return String(meta?.full_name ?? meta?.name ?? (email.split('@')[0] || 'Gamer'));
+}
+
 export const load: LayoutServerLoad = async ({ locals }) => {
-	const meta = locals.user?.user_metadata as Record<string, unknown> | undefined;
-	const avatar = typeof meta?.avatar_url === 'string' ? meta.avatar_url : typeof meta?.picture === 'string' ? meta.picture : null;
+	if (!locals.user) return { user: null };
+	const meta = locals.user.user_metadata as Record<string, unknown> | undefined;
+	const email = locals.user.email ?? '';
 	return {
-		user: locals.user
-			? {
-					id: locals.user.id,
-					email: locals.user.email ?? '',
-					name: String(meta?.full_name ?? meta?.name ?? locals.user.email?.split('@')[0] ?? 'Gamer'),
-					avatarUrl: avatar
-				}
-			: null
+		user: {
+			id: locals.user.id,
+			email,
+			name: resolveName(meta, email),
+			avatarUrl: resolveAvatar(meta)
+		}
 	};
 };
