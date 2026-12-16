@@ -14,7 +14,14 @@
 		{page.status === 404 ? 'Halaman Tidak Ditemukan' : page.status === 403 ? 'Akses Ditolak' : 'Terjadi Kesalahan'}
 	</h1>
 	<p class="text-sm text-slate-600">{page.error?.message ?? 'Silakan kembali ke beranda dan coba lagi.'}</p>
-	<a href="/" class="inline-block px-5 py-2.5 rounded-xl bg-[#01204F] hover:bg-[#022d6e] text-white text-sm font-bold">
-		Kembali ke Beranda
-	</a>
+	<div class="flex flex-wrap items-center justify-center gap-3">
+		{#if page.status === 403}
+			<a href="/affiliate" class="inline-block px-5 py-2.5 rounded-xl bg-[#0184F3] hover:bg-[#0066E5] text-white text-sm font-bold">
+				Ajukan KYC Merchant / Kreator →
+			</a>
+		{/if}
+		<a href="/" class="inline-block px-5 py-2.5 rounded-xl bg-[#01204F] hover:bg-[#022d6e] text-white text-sm font-bold">
+			Kembali ke Beranda
+		</a>
+	</div>
 </main>
