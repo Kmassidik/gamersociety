@@ -8,6 +8,7 @@
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
 	let headerQuery = $state('');
+	const isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname.startsWith('/login/'));
 
 	const navItems = [
 		{ href: '/', label: 'Top Up', match: (p: string) => p === '/' || p.startsWith('/topup') },
@@ -32,6 +33,7 @@
 		</div>
 	{/if}
 
+	{#if !isAuthPage}
 	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#01204F] via-[#063273] to-[#01204F] text-white shadow-md">
 		<!-- Custom diagonal prism wireframe + Esports Arena motifs matched to logo (#01204F / #03E2FB) -->
 		<svg
@@ -176,11 +178,13 @@
 			</div>
 		</div>
 	</header>
+	{/if}
 
 	<div class="flex-1">
 		{@render children()}
 	</div>
 
+	{#if !isAuthPage}
 	<footer class="bg-[#01204F] text-slate-300 py-10 px-6 text-xs mt-12">
 		<div class="max-w-6xl mx-auto space-y-6">
 			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -194,7 +198,7 @@
 							<span class="text-base tracking-[0.04em] text-[#03E2FB]">Society</span>
 						</span>
 					</a>
-					<div class="text-slate-400">Pembayaran Resmi Xendit · Proses Otomatis 24/7</div>
+					<div class="text-slate-400">Pembayaran Resmi Mayar · Proses Otomatis 24/7</div>
 				</div>
 				<div class="flex flex-wrap gap-5">
 					<a href="/ppob" class="hover:text-white">PPOB</a>
@@ -226,4 +230,5 @@
 	</footer>
 
 	<AiChatWidget />
+	{/if}
 </div>
