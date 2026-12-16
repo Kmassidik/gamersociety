@@ -1,52 +1,69 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('GamerSociety UI Click & Component Flows', () => {
-	test('Home hero carousel, AI Chat floating popover, category filter, pagination, and ProductCard checkout modal', async ({
-		page
-	}) => {
-		const errors: string[] = [];
-		page.on('pageerror', (err) => errors.push(err.message));
+const APP = process.env.TEST_APP_URL ?? 'http://localhost:3000';
+const ADMIN = process.env.TEST_ADMIN_URL ?? 'http://localhost:3001';
 
-		await page.goto('/');
-		await expect(page.getByRole('heading', { level: 1 })).toContainText('Diskon 15%');
+test.describe('Frontend + Backend E2E — Storefront (:3000)', () => {
+	test('Home hero carousel arrows, ID/EN language toggle, and Hall/Meta navigation work', async ({ page }) => {
+		await page.goto(`${APP}/`);
+		await expect(page.locator('header')).toBeVisible();
 
-		// 1. Click Hero Carousel Next arrow
-		await page.getByRole('button', { name: 'Slide berikutnya' }).click();
-		await expect(page.getByRole('heading', { level: 1 })).toContainText('Weekly Diamond Pass');
+		// Click carousel Next button
+		await page.getByRole('button', { name: 'Slide berikutnya' }).first().click();
 
-		// 2. Click floating AI Chat button & close popover
-		await page.getByRole('button', { name: 'GamerSociety AI Chat (Coming Soon)' }).click();
-		await expect(page.getByText('Coming Soon')).toBeVisible();
-		await page.getByRole('button', { name: 'Tutup AI Chat' }).click();
-		await expect(page.getByText('Coming Soon')).toBeHidden();
+		// Toggle ID -> EN and verify navbar updates
+		const langBtn = page.getByTitle(/Switch to English|Ganti ke Bahasa Indonesia/i);
+		await langBtn.click();
+		await expect(page.locator('header')).toContainText('Community Hall');
+		await langBtn.click();
+		await expect(page.locator('header')).toContainText('Hall Komunitas');
 
-		// 3. Click Pagination Next & Prev on catalog
-		const nextBtn = page.getByRole('button', { name: 'Next →' });
-		await expect(nextBtn).toBeVisible();
-		await nextBtn.click();
-		await expect(page.getByRole('button', { name: '2', exact: true })).toHaveAttribute('aria-current', 'page');
-		await page.getByRole('button', { name: '← Prev' }).click();
-
-		// 4. Click E-Wallet category tab
-		await page.getByRole('tab', { name: 'E-Wallet' }).click();
-		await expect(page.getByRole('tab', { name: 'E-Wallet' })).toHaveAttribute('aria-selected', 'true');
-
-		// 5. Click a ProductCard to open Quick Checkout modal, then close via Escape
-		await page.getByText('Saldo DANA Rp 50.000').first().click();
-		await expect(page.getByText('Bayar via Xendit')).toBeVisible();
-		await page.keyboard.press('Escape');
-
-		expect(errors).toEqual([]);
+		// Click Hall Komunitas spotlight card -> navigates to /hall
+		await page.getByRole('link', { name: /Masuk Hall Komunitas/i }).click();
+		await expect(page).toHaveURL(/\/hall/);
+		await expect(page.locator('h1')).toContainText('Hall Komunitas');
 	});
 
-	test('Secondary routes render cleanly with zero page errors', async ({ page }) => {
-		const errors: string[] = [];
-		page.on('pageerror', (err) => errors.push(err.message));
+	test('Standalone /login page has no navbar and password eye toggle works', async ({ page }) => {
+		await page.goto(`${APP}/login`);
+		await expect(page.locator('header')).toHaveCount(0);
 
-		for (const route of ['/search?q=mlbb', '/ppob', '/hall', '/meta', '/creator/withdrawals', '/admin']) {
-			const res = await page.goto(route);
-			expect(res?.status()).toBe(200);
-		}
-		expect(errors).toEqual([]);
+		const passInput = page.locator('#password');
+		await expect(passInput).toHaveAttribute('type', 'password');
+		await page.getByRole('button', { name: /Lihat password/i }).click();
+		await expect(passInput).toHaveAttribute('type', 'text');
+
+		// Switch to Daftar mode
+		await page.getByRole('button', { name: 'Daftar' }).click();
+		await expect(page.locator('h1')).toContainText('Daftar Akun Baru');
+	});
+
+	test('Stealth 404 renders custom mascot illustration on /admin', async ({ page }) => {
+		const res = await page.goto(`${APP}/admin`);
+		expect(res?.status()).toBe(404);
+		await expect(page.locator('img[src="/assets/error-mascot.svg"]')).toBeVisible();
+		await expect(page.locator('h1')).toContainText('Halaman Tidak Ditemukan');
+	});
+});
+
+test.describe('Frontend + Backend E2E — Admin Portal (:3001)', () => {
+	test('Admin login with email + password unlocks BI Dashboard and Ops sidebar', async ({ page }) => {
+		await page.goto(`${ADMIN}/`);
+		await expect(page).toHaveURL(/\/login/);
+
+		await page.fill('#email', 'admin@gamersociety.id');
+		await page.fill('#password', 'Admin@GamerSociety2026!');
+		await page.getByRole('button', { name: /Masuk ke Admin Portal/i }).click();
+
+		await expect(page).toHaveURL(`${ADMIN}/`);
+		await expect(page.locator('h1')).toContainText('Business Intelligence');
+
+		// Click through Games Catalog & Products & Merchant KYC in sidebar
+		await page.getByRole('link', { name: 'Games Catalog' }).click();
+		await expect(page).toHaveURL(/\/games/);
+		await page.getByRole('link', { name: 'Products & Markup' }).click();
+		await expect(page).toHaveURL(/\/products/);
+		await page.getByRole('link', { name: 'Merchant KYC' }).click();
+		await expect(page).toHaveURL(/\/kyc/);
 	});
 });

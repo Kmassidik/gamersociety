@@ -1,4 +1,4 @@
-import { error, redirect, type Handle } from '@sveltejs/kit';
+import { redirect, type Handle } from '@sveltejs/kit';
 import type { MerchantKycStatus, UserRole } from './app';
 import { createSupabaseServerClient } from '$lib/server/supabase';
 import { getServiceSupabase } from '$lib/server/supabaseAdmin';
@@ -57,7 +57,6 @@ function isBannedMutation(pathname: string, method: string, locals: App.Locals):
 }
 
 function enforceAuthZ(pathname: string, method: string, locals: App.Locals): Response | null {
-	if (pathname === '/admin' || pathname.startsWith('/admin/')) error(404, 'Halaman tidak ditemukan');
 	if (isBannedMutation(pathname, method, locals)) {
 		return new Response('Akun Anda sedang dibatasi oleh sistem.', { status: 403 });
 	}
