@@ -43,7 +43,7 @@ function isCreatorAuthorized(locals: App.Locals): boolean {
 function guardCreatorRoute(pathname: string, locals: App.Locals): Response | null {
 	if (!matchesPrefix(pathname, CREATOR_ONLY_PREFIXES) || isCreatorAuthorized(locals)) return null;
 	if (pathname.startsWith('/api/')) return new Response('Forbidden: Creator/Merchant KYC required', { status: 403 });
-	error(403, 'Akses Kreator/Merchant memerlukan verifikasi KYC yang disetujui terlebih dahulu.');
+	redirect(303, '/affiliate?kyc_required=1');
 }
 
 function guardAuthRequired(pathname: string, locals: App.Locals): Response | null {
