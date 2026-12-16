@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <!-- Soft halo -->
+  <circle cx="120" cy="108" r="76" fill="#EFF6FF"/>
+  <circle cx="120" cy="108" r="58" fill="#DBEAFE" opacity="0.65"/>
+
+  <!-- Floating question mark -->
+  <g transform="translate(166, 26) rotate(12)">
+    <rect x="0" y="0" width="28" height="28" rx="9" fill="#03E2FB"/>
+    <text x="14" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="900" fill="#01204F">?</text>
+  </g>
+  <!-- Sparkles -->
+  <path d="M58 54 L61 61 L68 64 L61 67 L58 74 L55 67 L48 64 L55 61 Z" fill="#FFB800"/>
+  <circle cx="182" cy="138" r="5" fill="#03E2FB"/>
+  <circle cx="52" cy="132" r="4" fill="#0184F3"/>
+
+  <!-- Robot Body -->
+  <path d="M84 134 C84 120 98 114 120 114 C142 114 156 120 156 134 L162 162 C162 168 156 172 150 172 L90 172 C84 172 78 168 78 162 Z" fill="#01204F"/>
+  <path d="M104 128 L136 128 L132 152 L108 152 Z" fill="#03E2FB" opacity="0.9"/>
+
+  <!-- Headphones band -->
+  <path d="M72 96 C72 60 92 44 120 44 C148 44 168 60 168 96" stroke="#01204F" stroke-width="10" stroke-linecap="round"/>
+  <!-- Left & Right earcups -->
+  <rect x="60" y="80" width="18" height="34" rx="9" fill="#01204F"/>
+  <rect x="63" y="87" width="8" height="20" rx="4" fill="#FFB800"/>
+  <rect x="162" y="80" width="18" height="34" rx="9" fill="#01204F"/>
+  <rect x="169" y="87" width="8" height="20" rx="4" fill="#FFB800"/>
+
+  <!-- Robot Head -->
+  <rect x="74" y="54" width="92" height="68" rx="30" fill="#FFFFFF" stroke="#01204F" stroke-width="5"/>
+  <!-- Visor -->
+  <rect x="88" y="72" width="64" height="34" rx="16" fill="#01204F"/>
+  <!-- Curious eyes (one arch, one dot/wink) -->
+  <path d="M100 90 C102 83 111 83 113 90" stroke="#03E2FB" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="134" cy="88" r="5" fill="#03E2FB"/>
+
+  <!-- Mini Controller in front -->
+  <g transform="translate(88, 140)">
+    <rect x="0" y="4" width="64" height="28" rx="14" fill="#FFFFFF" stroke="#01204F" stroke-width="3.5"/>
+    <path d="M18 14 V22 M14 18 H22" stroke="#01204F" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="15" r="2.6" fill="#FF5E1F"/>
+    <circle cx="50" cy="20" r="2.6" fill="#03E2FB"/>
+    <circle cx="44" cy="24" r="2.6" fill="#FFB800"/>
+  </g>
+</svg>
