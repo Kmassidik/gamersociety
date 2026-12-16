@@ -75,6 +75,8 @@ function applyHeaders(response: Response, pathname: string): Response {
 	}
 	if (pathname.startsWith('/images/') || pathname.startsWith('/assets/')) {
 		response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+	} else if ((response.headers.get('content-type') ?? '').includes('text/html')) {
+		response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
 	}
 	return response;
 }
