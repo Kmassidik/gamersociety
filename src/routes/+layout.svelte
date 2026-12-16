@@ -8,6 +8,7 @@
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();
 	let headerQuery = $state('');
+	let userMenuOpen = $state(false);
 	const isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname.startsWith('/login/'));
 
 	const navItems = [
@@ -34,13 +35,14 @@
 	{/if}
 
 	{#if !isAuthPage}
-	<header class="sticky top-0 z-40 relative overflow-hidden bg-gradient-to-r from-[#01204F] via-[#063273] to-[#01204F] text-white shadow-md">
+	<header class="sticky top-0 z-40 relative bg-gradient-to-r from-[#01204F] via-[#063273] to-[#01204F] text-white shadow-md">
 		<!-- Custom diagonal prism wireframe + Esports Arena motifs matched to logo (#01204F / #03E2FB) -->
+		<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
 		<svg
 			aria-hidden="true"
 			viewBox="0 0 1440 120"
 			preserveAspectRatio="none"
-			class="pointer-events-none absolute inset-0 w-full h-full"
+			class="w-full h-full"
 		>
 			<defs>
 				<linearGradient id="gs-beam-1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -86,6 +88,7 @@
 				<circle cx="4" cy="16" r="5" fill="#FFFFFF" />
 			</g>
 		</svg>
+		</div>
 		<!-- Top micro utility bar -->
 		<div class="relative z-10 hidden md:block border-b border-white/10">
 			<div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between text-[11px] text-blue-100">
@@ -135,39 +138,57 @@
 
 			<div class="flex items-center gap-2 shrink-0 text-xs">
 				{#if data.user}
-					<a
-						href="/settings"
-						title={data.user.name}
-						aria-label={`Profil ${data.user.name}`}
-						class="w-9 h-9 rounded-full border-2 border-[#03E2FB]/80 overflow-hidden bg-white/15 flex items-center justify-center hover:scale-105 transition shrink-0"
-					>
-						{#if data.user.avatarUrl}
-							<img
-								src={data.user.avatarUrl}
-								alt={data.user.name}
-								referrerpolicy="no-referrer"
-								class="w-full h-full object-cover"
-							/>
-						{:else}
-							<span class="text-xs font-extrabold text-white uppercase">
-								{data.user.name.slice(0, 2)}
-							</span>
-						{/if}
-					</a>
-					<form method="POST" action="/auth/logout">
+					<div class="relative">
 						<button
-							type="submit"
-							title="Keluar"
-							aria-label="Keluar"
-							class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center transition cursor-pointer"
+							type="button"
+							onclick={() => (userMenuOpen = !userMenuOpen)}
+							aria-expanded={userMenuOpen}
+							class="flex items-center gap-2 px-2 py-1 rounded-full hover:bg-white/10 transition cursor-pointer"
 						>
-							<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-								<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-								<polyline points="16 17 21 12 16 7" />
-								<line x1="21" y1="12" x2="9" y2="12" />
+							<span class="w-7 h-7 rounded-full border border-white/60 overflow-hidden bg-white/15 flex items-center justify-center shrink-0">
+								{#if data.user.avatarUrl}
+									<img
+										src={data.user.avatarUrl}
+										alt={data.user.name}
+										referrerpolicy="no-referrer"
+										class="w-full h-full object-cover"
+									/>
+								{:else}
+									<span class="text-[11px] font-extrabold text-white uppercase">
+										{data.user.name.slice(0, 2)}
+									</span>
+								{/if}
+							</span>
+							<span class="hidden sm:inline font-bold text-white max-w-[130px] truncate">{data.user.name}</span>
+							<svg class="w-3.5 h-3.5 text-white/80 transition-transform {userMenuOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+								<path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						</button>
-					</form>
+
+						{#if userMenuOpen}
+							<div class="absolute right-0 mt-2 w-48 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 py-1.5 z-50">
+								<div class="px-3.5 py-2 border-b border-slate-100">
+									<div class="font-bold text-xs text-[#01204F] truncate">{data.user.name}</div>
+									<div class="text-[11px] text-slate-400 truncate">{data.user.email}</div>
+								</div>
+								<a href="/settings" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
+									Akun Saya
+								</a>
+								<a href="/settings#orders" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
+									Pesanan Saya
+								</a>
+								<a href="/creator/commissions" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
+									Dashboard Kreator
+								</a>
+								<div class="my-1 border-t border-slate-100"></div>
+								<form method="POST" action="/auth/logout">
+									<button type="submit" class="w-full text-left px-3.5 py-2 text-xs font-bold text-red-600 hover:bg-red-50 cursor-pointer">
+										Keluar
+									</button>
+								</form>
+							</div>
+						{/if}
+					</div>
 				{:else}
 					<a href="/login" class="px-5 py-1.5 rounded-full bg-white text-[#01204F] font-extrabold hover:bg-blue-50 transition shadow-xs">
 						Masuk
