@@ -243,10 +243,11 @@
 	</div>
 
 	{#if !isAuthPage}
-	<footer class="bg-[#01204F] text-slate-300 py-10 px-6 text-xs mt-12">
-		<div class="max-w-6xl mx-auto space-y-6">
-			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-				<div class="space-y-2">
+	<footer class="bg-[#01204F] text-slate-300 pt-12 pb-8 px-6 text-xs mt-14 border-t border-white/10">
+		<div class="max-w-6xl mx-auto space-y-8">
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+				<!-- Brand & Contact -->
+				<div class="space-y-3">
 					<a href="/" class="inline-flex items-center gap-2.5">
 						<span class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs shrink-0">
 							<img src="/assets/logo-mark.webp" alt="Gamer Society" loading="lazy" class="w-full h-full object-contain" />
@@ -256,17 +257,49 @@
 							<span class="text-base tracking-[0.04em] text-[#03E2FB]">Society</span>
 						</span>
 					</a>
-					<div class="text-slate-400">Pembayaran Resmi Mayar · Proses Otomatis 24/7</div>
+					<p class="text-slate-400 leading-relaxed">
+						Platform top up game resmi, PPOB, komunitas Hall, dan Meta Build terverifikasi di Indonesia. Proses otomatis 24/7.
+					</p>
+					<div class="text-slate-300 font-semibold">support@gamersociety.id</div>
 				</div>
-				<div class="flex flex-wrap gap-5">
-					<a href="/hall" class="hover:text-white font-semibold text-[#03E2FB]">Hall Komunitas</a>
-					<a href="/meta" class="hover:text-white font-semibold text-[#03E2FB]">Meta &amp; Build</a>
-					<a href="/meta/leaderboard" class="hover:text-white">Leaderboard</a>
-					<a href="/creator/pro" class="hover:text-white">Kreator Pro</a>
+
+				<!-- Layanan -->
+				<div class="space-y-2.5">
+					<h3 class="text-white font-extrabold uppercase tracking-wider text-[11px]">Layanan</h3>
+					<ul class="space-y-2 text-slate-300">
+						<li><a href="/" class="hover:text-[#03E2FB] transition">Top Up Game &amp; PPOB</a></li>
+						<li><a href="/hall" class="hover:text-[#03E2FB] transition">Hall Komunitas</a></li>
+						<li><a href="/meta" class="hover:text-[#03E2FB] transition">Meta &amp; Build Pro</a></li>
+						<li><a href="/meta/leaderboard" class="hover:text-[#03E2FB] transition">Leaderboard</a></li>
+						<li><a href="/settings?tab=orders" class="hover:text-[#03E2FB] transition">Cek Daftar Pesanan</a></li>
+					</ul>
+				</div>
+
+				<!-- Kemitraan -->
+				<div class="space-y-2.5">
+					<h3 class="text-white font-extrabold uppercase tracking-wider text-[11px]">Kemitraan</h3>
+					<ul class="space-y-2 text-slate-300">
+						<li><a href="/affiliate" class="hover:text-[#03E2FB] transition">Daftar Affiliate &amp; Merchant</a></li>
+						<li><a href="/creator/commissions" class="hover:text-[#03E2FB] transition">Dashboard Kreator</a></li>
+						<li><a href="/creator/pro" class="hover:text-[#03E2FB] transition">Kreator Pro</a></li>
+						<li><a href="/sitemap.xml" class="hover:text-[#03E2FB] transition">Sitemap XML</a></li>
+					</ul>
+				</div>
+
+				<!-- Legal & Bantuan -->
+				<div class="space-y-2.5">
+					<h3 class="text-white font-extrabold uppercase tracking-wider text-[11px]">Legal &amp; Bantuan</h3>
+					<ul class="space-y-2 text-slate-300">
+						<li><a href="/faq" class="hover:text-[#03E2FB] transition">Pusat Bantuan (FAQ)</a></li>
+						<li><a href="/terms" class="hover:text-[#03E2FB] transition">Syarat &amp; Ketentuan</a></li>
+						<li><a href="/privacy" class="hover:text-[#03E2FB] transition">Kebijakan Privasi</a></li>
+						<li><a href="/refund-policy" class="hover:text-[#03E2FB] transition">Kebijakan Refund</a></li>
+					</ul>
 				</div>
 			</div>
-			<div class="pt-5 border-t border-white/10 flex flex-wrap items-center gap-2">
-				<span class="text-[11px] text-slate-400 mr-1">Metode Pembayaran:</span>
+
+			<div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-2">
+				<span class="text-[11px] text-slate-400 mr-1">Pembayaran Resmi Mayar:</span>
 				<span class="px-2.5 py-1 rounded-lg bg-white flex items-center"><img src="/assets/payments/qris.svg" alt="QRIS" loading="lazy" class="h-4 w-auto" /></span>
 				{#each [
 					{ src: '/assets/payments/dana.webp', alt: 'DANA' },
@@ -283,6 +316,11 @@
 						{pm.alt}
 					</span>
 				{/each}
+			</div>
+
+			<div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
+				<div>© {new Date().getFullYear()} GamerSociety.id · All rights reserved.</div>
+				<div>Keamanan Enkripsi Post-Quantum (ML-KEM-768 + AES-256-GCM) · Transaksi Aman 24/7</div>
 			</div>
 		</div>
 	</footer>
