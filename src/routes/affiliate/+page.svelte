@@ -75,6 +75,12 @@
 						<input name="account_no" required inputmode="numeric" placeholder="Nomor Rekening / E-Wallet" class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 font-mono" />
 					</div>
 					<input name="account_holder" required placeholder="Nama Pemilik Rekening (sesuai KTP)" class="w-full rounded-xl bg-slate-50 border border-slate-200 p-2.5" />
+					<div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 leading-relaxed space-y-1">
+						<div class="font-bold text-[#01204F]">Kenapa kami meminta NIK 16 Digit / NPWP?</div>
+						<p>
+							Sesuai aturan pajak Indonesia (<strong>PMK 136/2023</strong> &amp; <strong>PMK 168/2023</strong>), komisi kreator/affiliate dikenakan PPh 21 sebesar <strong>2,5%</strong> jika mencantumkan NIK/NPWP (atau 3% jika tidak), dan kami menerbitkan bukti potong (e-Bupot) untuk SPT Tahunanmu. Data NIK &amp; rekeningmu dienkripsi secara aman (Post-Quantum ML-KEM-768 + AES-256-GCM) dan tidak pernah disimpan dalam bentuk teks biasa.
+						</p>
+					</div>
 					<button type="submit" class="w-full py-3 rounded-xl bg-[#01204F] hover:bg-[#022d6e] text-white font-bold cursor-pointer">
 						Kirim Pengajuan KYC (Terenkripsi PQC)
 					</button>
