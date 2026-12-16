@@ -1,55 +1,28 @@
+import i18next from 'i18next';
+import en from '$lib/locales/en.json';
+import id from '$lib/locales/id.json';
 import { readStorage, writeStorage } from '$lib/utils/storage';
 
 export type Locale = 'id' | 'en';
 
-const dict: Record<Locale, Record<string, string>> = {
-	id: {
-		nav_topup: 'Top Up & PPOB',
-		nav_hall: 'Hall Komunitas',
-		nav_meta: 'Meta & Build',
-		nav_affiliate: 'Affiliate',
-		nav_creator: 'Kreator',
-		search_placeholder: 'Cari game, diamond, pulsa, token PLN, atau meta...',
-		login: 'Masuk',
-		my_account: 'Akun Saya',
-		my_orders: 'Pesanan Saya',
-		creator_dashboard: 'Dashboard Kreator',
-		logout: 'Keluar',
-		check_orders: 'Cek daftar pesanan',
-		become_affiliate: 'Jadi Affiliate',
-		creator_pro: 'Kreator Pro',
-		trust_official: '100% Resmi & Legal',
-		trust_refund: 'Auto-Refund >15 Menit',
-		trust_instant: 'Proses Instan 24/7',
-		trust_mayar: 'Pembayaran Aman Mayar'
+const initialLocale: Locale = readStorage<string>('gs_locale', 'id') === 'en' ? 'en' : 'id';
+
+void i18next.init({
+	lng: initialLocale,
+	fallbackLng: 'id',
+	resources: {
+		id: { translation: id },
+		en: { translation: en }
 	},
-	en: {
-		nav_topup: 'Top Up & Bills',
-		nav_hall: 'Community Hall',
-		nav_meta: 'Meta & Builds',
-		nav_affiliate: 'Affiliate',
-		nav_creator: 'Creator',
-		search_placeholder: 'Search games, diamonds, top-up, or meta builds...',
-		login: 'Sign In',
-		my_account: 'My Account',
-		my_orders: 'My Orders',
-		creator_dashboard: 'Creator Dashboard',
-		logout: 'Sign Out',
-		check_orders: 'Track Orders',
-		become_affiliate: 'Become Affiliate',
-		creator_pro: 'Creator Pro',
-		trust_official: '100% Official & Legal',
-		trust_refund: 'Auto-Refund >15 Mins',
-		trust_instant: 'Instant 24/7 Delivery',
-		trust_mayar: 'Secured by Mayar'
-	}
-};
+	interpolation: { escapeValue: false }
+});
 
 class I18nState {
-	locale = $state<Locale>(readStorage('gs_locale', 'id') === 'en' ? 'en' : 'id');
+	locale = $state<Locale>(initialLocale);
 
 	setLocale(next: Locale) {
 		this.locale = next;
+		void i18next.changeLanguage(next);
 		writeStorage('gs_locale', next);
 	}
 
@@ -58,7 +31,8 @@ class I18nState {
 	}
 
 	t(key: string): string {
-		return dict[this.locale][key] ?? dict.id[key] ?? key;
+		// Reading this.locale makes Svelte 5 track reactivity on language switch
+		return i18next.t(key, { lng: this.locale });
 	}
 }
 

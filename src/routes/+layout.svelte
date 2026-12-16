@@ -13,11 +13,11 @@
 	const isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname.startsWith('/login/'));
 
 	const navItems = $derived([
-		{ href: '/', label: i18n.t('nav_topup'), match: (p: string) => p === '/' || p.startsWith('/topup') || p.startsWith('/ppob') },
-		{ href: '/hall', label: i18n.t('nav_hall'), match: (p: string) => p.startsWith('/hall') },
-		{ href: '/meta', label: i18n.t('nav_meta'), match: (p: string) => p.startsWith('/meta') },
-		{ href: '/affiliate', label: i18n.t('nav_affiliate'), match: (p: string) => p.startsWith('/affiliate') },
-		{ href: '/creator/commissions', label: i18n.t('nav_creator'), match: (p: string) => p.startsWith('/creator') }
+		{ href: '/', label: i18n.t('nav.topup'), match: (p: string) => p === '/' || p.startsWith('/topup') || p.startsWith('/ppob') },
+		{ href: '/hall', label: i18n.t('nav.hall'), match: (p: string) => p.startsWith('/hall') },
+		{ href: '/meta', label: i18n.t('nav.meta'), match: (p: string) => p.startsWith('/meta') },
+		{ href: '/affiliate', label: i18n.t('nav.affiliate'), match: (p: string) => p.startsWith('/affiliate') },
+		{ href: '/creator/commissions', label: i18n.t('nav.creator'), match: (p: string) => p.startsWith('/creator') }
 	]);
 
 	function submitHeaderSearch(e: SubmitEvent) {
@@ -121,7 +121,7 @@
 				<input
 					bind:value={headerQuery}
 					type="search"
-					placeholder={i18n.t('search_placeholder')}
+					placeholder={i18n.t('nav.search_placeholder')}
 					class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
 				/>
 				<button
@@ -184,18 +184,18 @@
 									<div class="text-[11px] text-slate-400 truncate">{data.user.email}</div>
 								</div>
 								<a href="/settings" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
-									Akun Saya
+									{i18n.t('nav.my_account')}
 								</a>
 								<a href="/settings?tab=orders" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
-									Pesanan Saya
+									{i18n.t('nav.my_orders')}
 								</a>
 								<a href="/creator/commissions" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
-									Dashboard Kreator
+									{i18n.t('nav.creator_dashboard')}
 								</a>
 								<div class="my-1 border-t border-slate-100"></div>
 								<form method="POST" action="/auth/logout">
 									<button type="submit" class="w-full text-left px-3.5 py-2 text-xs font-bold text-red-600 hover:bg-red-50 cursor-pointer">
-										Keluar
+										{i18n.t('nav.logout')}
 									</button>
 								</form>
 							</div>
@@ -203,7 +203,7 @@
 					</div>
 				{:else}
 					<a href="/login" class="px-5 py-1.5 rounded-full bg-white text-[#01204F] font-extrabold hover:bg-blue-50 transition shadow-xs">
-						Masuk
+						{i18n.t('nav.login')}
 					</a>
 				{/if}
 			</div>

@@ -33,6 +33,7 @@
 		"@noble/post-quantum": "^0.8.0",
 		"@supabase/ssr": "0.6.1",
 		"@supabase/supabase-js": "2.49.4",
+		"i18next": "^27.2.13",
 		"zod": "^4.4.3"
 	}
 }

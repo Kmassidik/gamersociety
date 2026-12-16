@@ -1,0 +1,39 @@
+{
+  "nav": {
+    "topup": "Top Up & PPOB",
+    "hall": "Hall Komunitas",
+    "meta": "Meta & Build",
+    "affiliate": "Affiliate",
+    "creator": "Kreator",
+    "leaderboard": "Leaderboard",
+    "become_affiliate": "Jadi Affiliate",
+    "creator_pro": "Kreator Pro",
+    "check_orders": "Cek daftar pesanan",
+    "search_placeholder": "Cari game, diamond, pulsa, token PLN, atau meta...",
+    "login": "Masuk",
+    "my_account": "Akun Saya",
+    "my_orders": "Pesanan Saya",
+    "creator_dashboard": "Dashboard Kreator",
+    "logout": "Keluar"
+  },
+  "home": {
+    "trust_official": "100% Resmi & Legal",
+    "trust_refund": "Auto-Refund >15 Menit",
+    "trust_instant": "Proses Instan 24/7",
+    "trust_mayar": "Pembayaran Aman Mayar",
+    "hall_badge": "Komunitas Gamer",
+    "hall_title": "Hall Komunitas",
+    "hall_desc": "Diskusi taktik, cari party mabar, dan berbagi pengalaman game bareng komunitas GamerSociety.",
+    "hall_cta": "Masuk Hall Komunitas →",
+    "hall_free": "Gratis Gabung",
+    "meta_badge": "Patch Terbaru",
+    "meta_title": "Meta & Build Pro",
+    "meta_desc": "Cek tier list hero terkuat, win rate, dan susunan 6-slot equipment terverifikasi untuk push rank.",
+    "meta_cta": "Lihat Meta & Build →",
+    "empty_catalog": "Katalog sedang disiapkan. Tambahkan game & produk dari Admin Portal."
+  },
+  "footer": {
+    "tagline": "Pembayaran Resmi Mayar · Proses Otomatis 24/7",
+    "payment_methods": "Metode Pembayaran:"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "nav": {
+    "topup": "Top Up & Bills",
+    "hall": "Community Hall",
+    "meta": "Meta & Builds",
+    "affiliate": "Affiliate",
+    "creator": "Creator",
+    "leaderboard": "Leaderboard",
+    "become_affiliate": "Become Affiliate",
+    "creator_pro": "Creator Pro",
+    "check_orders": "Track Orders",
+    "search_placeholder": "Search games, diamonds, top-up, or meta builds...",
+    "login": "Sign In",
+    "my_account": "My Account",
+    "my_orders": "My Orders",
+    "creator_dashboard": "Creator Dashboard",
+    "logout": "Sign Out"
+  },
+  "home": {
+    "trust_official": "100% Official & Legal",
+    "trust_refund": "Auto-Refund >15 Mins",
+    "trust_instant": "Instant 24/7 Delivery",
+    "trust_mayar": "Secured by Mayar",
+    "hall_badge": "Gamer Community",
+    "hall_title": "Community Hall",
+    "hall_desc": "Discuss tactics, find ranked squads, and share gameplay guides with the GamerSociety community.",
+    "hall_cta": "Enter Community Hall →",
+    "hall_free": "Free to Join",
+    "meta_badge": "Latest Patch",
+    "meta_title": "Pro Meta & Builds",
+    "meta_desc": "Check top-tier heroes, win rates, and verified 6-slot equipment builds to climb ranked faster.",
+    "meta_cta": "Explore Meta & Builds →",
+    "empty_catalog": "Catalog is being prepared. Add games & products from the Admin Portal."
+  },
+  "footer": {
+    "tagline": "Official Mayar Payments · Automated 24/7 Delivery",
+    "payment_methods": "Payment Methods:"
+  }
+}

@@ -4,6 +4,7 @@
 	import Pagination from '$lib/components/Pagination.svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import QuickCheckoutModal from '$lib/components/QuickCheckoutModal.svelte';
+	import { i18n } from '$lib/i18n.svelte';
 	import { readStorage, writeStorage } from '$lib/utils/storage';
 	import type { PageData } from './$types';
 
@@ -118,10 +119,10 @@
 
 	<!-- 2. Centered 4-Item Trust Strip (Blibli-style) -->
 	<section class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 py-1 text-xs font-semibold text-slate-700">
-		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>100% Resmi &amp; Legal</span>
-		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Auto-Refund &gt;15 Menit</span>
-		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Proses Instan 24/7</span>
-		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Pembayaran Aman Mayar</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>{i18n.t('home.trust_official')}</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>{i18n.t('home.trust_refund')}</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>{i18n.t('home.trust_instant')}</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>{i18n.t('home.trust_mayar')}</span>
 	</section>
 
 	<!-- 2.5. Dominant Hall Komunitas & Meta Build Feature Spotlight -->
@@ -132,37 +133,37 @@
 		>
 			<div class="space-y-2">
 				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#03E2FB]/20 border border-[#03E2FB]/40 text-[#03E2FB] text-[10px] font-extrabold uppercase tracking-wider">
-					Komunitas Gamer
+					{i18n.t('home.hall_badge')}
 				</span>
-				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Hall Komunitas</h2>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">{i18n.t('home.hall_title')}</h2>
 				<p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-					Diskusi taktik, cari party mabar, dan berbagi pengalaman game bareng komunitas GamerSociety.
+					{i18n.t('home.hall_desc')}
 				</p>
 			</div>
 			<div class="flex items-center justify-between pt-2 border-t border-white/15">
 				<span class="text-xs font-extrabold text-[#03E2FB] group-hover:translate-x-1 transition-transform">
-					Masuk Hall Komunitas →
+					{i18n.t('home.hall_cta')}
 				</span>
-				<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10">Gratis Gabung</span>
+				<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10">{i18n.t('home.hall_free')}</span>
 			</div>
 		</a>
 
 		<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#4F46E5] p-6 text-white shadow-md hover:shadow-lg transition flex flex-col justify-between gap-4">
 			<div class="space-y-2">
 				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFB800]/20 border border-[#FFB800]/50 text-[#FFB800] text-[10px] font-extrabold uppercase tracking-wider">
-					Patch Terbaru
+					{i18n.t('home.meta_badge')}
 				</span>
-				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Meta &amp; Build Pro</h2>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">{i18n.t('home.meta_title')}</h2>
 				<p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
-					Cek tier list hero terkuat, win rate, dan susunan 6-slot equipment terverifikasi untuk push rank.
+					{i18n.t('home.meta_desc')}
 				</p>
 			</div>
 			<div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/15">
 				<a href="/meta" class="px-4 py-2 rounded-xl bg-[#FFB800] hover:bg-[#F5A800] text-slate-900 text-xs font-extrabold transition">
-					Lihat Meta &amp; Build →
+					{i18n.t('home.meta_cta')}
 				</a>
 				<a href="/meta/leaderboard" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
-					Leaderboard
+					{i18n.t('nav.leaderboard')}
 				</a>
 			</div>
 		</div>
