@@ -27,6 +27,8 @@
 	];
 
 	const slide = $derived(heroSlides[heroSlide]);
+	const prevSlide = $derived(heroSlides[(heroSlide - 1 + heroSlides.length) % heroSlides.length]);
+	const nextSlide = $derived(heroSlides[(heroSlide + 1) % heroSlides.length]);
 
 	let railEl: HTMLDivElement | undefined = $state();
 
@@ -52,42 +54,65 @@
 </script>
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
-	<!-- 1. Blibli-Style Hero Carousel -->
-	<section class="relative">
-		<div class="relative rounded-2xl overflow-hidden aspect-[16/9] max-h-[460px] mx-auto bg-[#0073FF] shadow-md">
-			<a href={slide.href} class="block w-full h-full">
-				<img src={slide.img} alt={slide.title} class="w-full h-full object-contain" />
-			</a>
-
-			<!-- Prev / Next circular buttons -->
+	<!-- 1. Blibli-Style Peek-a-Boo Hero Carousel -->
+	<section class="relative -mx-4 sm:mx-0">
+		<div class="flex items-stretch gap-3 overflow-hidden">
+			<!-- Left peek -->
 			<button
 				type="button"
-				aria-label="Slide sebelumnya"
 				onclick={() => stepSlide(-1)}
-				class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#0066E5] shadow-md flex items-center justify-center font-bold cursor-pointer transition"
+				aria-label="Slide sebelumnya"
+				class="hidden md:block w-[10%] shrink-0 rounded-2xl overflow-hidden opacity-85 hover:opacity-100 transition cursor-pointer bg-[#0073FF]"
 			>
-				‹
-			</button>
-			<button
-				type="button"
-				aria-label="Slide berikutnya"
-				onclick={() => stepSlide(1)}
-				class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#0066E5] shadow-md flex items-center justify-center font-bold cursor-pointer transition"
-			>
-				›
+				<img src={prevSlide.img} alt={prevSlide.title} class="w-full h-full object-cover object-right" />
 			</button>
 
-			<!-- Pill dot indicators -->
-			<div class="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-slate-900/50 backdrop-blur-xs px-2.5 py-1.5 rounded-full">
-				{#each heroSlides as _, idx}
-					<button
-						type="button"
-						aria-label="Slide {idx + 1}"
-						onclick={() => (heroSlide = idx)}
-						class="h-1.5 rounded-full transition-all cursor-pointer {heroSlide === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}"
-					></button>
-				{/each}
+			<!-- Center active 16:9 slide -->
+			<div class="relative flex-1 rounded-2xl overflow-hidden aspect-[16/9] max-h-[420px] bg-[#0073FF] shadow-md">
+				<a href={slide.href} class="block w-full h-full">
+					<img src={slide.img} alt={slide.title} class="w-full h-full object-cover object-center" />
+				</a>
+
+				<!-- Prev / Next circular buttons -->
+				<button
+					type="button"
+					aria-label="Slide sebelumnya"
+					onclick={() => stepSlide(-1)}
+					class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#01204F] shadow-md flex items-center justify-center font-bold cursor-pointer transition"
+				>
+					‹
+				</button>
+				<button
+					type="button"
+					aria-label="Slide berikutnya"
+					onclick={() => stepSlide(1)}
+					class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#01204F] shadow-md flex items-center justify-center font-bold cursor-pointer transition"
+				>
+					›
+				</button>
+
+				<!-- Pill dot indicators -->
+				<div class="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-slate-900/50 backdrop-blur-xs px-2.5 py-1.5 rounded-full">
+					{#each heroSlides as _, idx}
+						<button
+							type="button"
+							aria-label="Slide {idx + 1}"
+							onclick={() => (heroSlide = idx)}
+							class="h-1.5 rounded-full transition-all cursor-pointer {heroSlide === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}"
+						></button>
+					{/each}
+				</div>
 			</div>
+
+			<!-- Right peek -->
+			<button
+				type="button"
+				onclick={() => stepSlide(1)}
+				aria-label="Slide berikutnya"
+				class="hidden md:block w-[10%] shrink-0 rounded-2xl overflow-hidden opacity-85 hover:opacity-100 transition cursor-pointer bg-[#0073FF]"
+			>
+				<img src={nextSlide.img} alt={nextSlide.title} class="w-full h-full object-cover object-left" />
+			</button>
 		</div>
 	</section>
 
