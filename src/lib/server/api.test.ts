@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 process.env.XENDIT_DRY_RUN = 'true';
+process.env.MAYAR_DRY_RUN = 'true';
+process.env.SUPABASE_DRY_RUN = 'true';
 import { escapeCsvCell, hashPin, verifyPinHash } from './crypto';
+import { decryptKycPqc, encryptKycPqc, hashKycIdentifier, maskKycValue } from './security/pqcVault';
 import { POST as createOrderPost } from '../../routes/api/orders/+server';
 import { POST as xenditWebhookPost } from '../../routes/api/webhooks/xendit/+server';
 import { GET as exportCsvGet } from '../../routes/api/creator/commissions/export/+server';
@@ -102,6 +105,15 @@ describe('HTTP API Route Handlers', () => {
 		const body = (await res.json()) as { valid: boolean; discount: number };
 		expect(body.valid).toBe(true);
 		expect(body.discount).toBeGreaterThan(0);
+	});
+
+	it('PQC KYC vault encrypts/decrypts with ML-KEM-768 + AES-256-GCM and rejects wrong AAD', () => {
+		const sealed = encryptKycPqc('3171012345678901', 'user-uuid-1');
+		expect(sealed.startsWith('pqc1.')).toBe(true);
+		expect(decryptKycPqc(sealed, 'user-uuid-1')).toBe('3171012345678901');
+		expect(() => decryptKycPqc(sealed, 'wrong-user')).toThrow();
+		expect(hashKycIdentifier('3171-0123-4567-8901')).toBe(hashKycIdentifier('3171012345678901'));
+		expect(maskKycValue('3171012345678901')).toBe('••••••••8901');
 	});
 
 	it('GET /r/[code] redirects to /?ref=CODE', async () => {

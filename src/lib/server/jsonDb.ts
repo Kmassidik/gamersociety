@@ -433,9 +433,9 @@ function createEmptyDatabase(): JsonDatabase {
 			bio: '',
 			favoriteGames: [],
 			socialLinks: {},
+			banned: false,
 			sessions: []
-		},
-		users: []
+		}
 	};
 }
 
