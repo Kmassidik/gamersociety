@@ -4,6 +4,7 @@ process.env.MAYAR_DRY_RUN = 'true';
 process.env.SUPABASE_DRY_RUN = 'true';
 import { escapeCsvCell, hashPin, verifyPinHash } from './crypto';
 import { decryptKycPqc, encryptKycPqc, hashKycIdentifier, maskKycValue } from './security/pqcVault';
+import { calculatePph21 } from './tax';
 import { POST as createOrderPost } from '../../routes/api/orders/+server';
 import { POST as xenditWebhookPost } from '../../routes/api/webhooks/xendit/+server';
 import { GET as exportCsvGet } from '../../routes/api/creator/commissions/export/+server';
@@ -114,6 +115,18 @@ describe('HTTP API Route Handlers', () => {
 		expect(() => decryptKycPqc(sealed, 'wrong-user')).toThrow();
 		expect(hashKycIdentifier('3171-0123-4567-8901')).toBe(hashKycIdentifier('3171012345678901'));
 		expect(maskKycValue('3171012345678901')).toBe('••••••••8901');
+	});
+
+	it('calculates Indonesian PPh 21 (PMK 168/2023) at 2.5% with NIK/NPWP and 3.0% without', () => {
+		const withNik = calculatePph21(100_000, true);
+		expect(withNik.effectiveRatePct).toBe(2.5);
+		expect(withNik.taxIdr).toBe(2500);
+		expect(withNik.netAfterTaxIdr).toBe(97_500);
+
+		const withoutNik = calculatePph21(100_000, false);
+		expect(withoutNik.effectiveRatePct).toBe(3.0);
+		expect(withoutNik.taxIdr).toBe(3000);
+		expect(withoutNik.netAfterTaxIdr).toBe(97_000);
 	});
 
 	it('GET /r/[code] redirects to /?ref=CODE', async () => {
