@@ -49,7 +49,7 @@
 		<div class="space-y-0.5 pt-1 text-[11px] text-slate-500">
 			<div class="flex items-center gap-1">
 				<span class="text-[#FFB800]">★</span>
-				<span>4,9 · {product.ratingLabel.split('·')[1]?.trim() ?? '1,2k orders'}</span>
+				<span>{product.ratingLabel || 'Baru'}</span>
 			</div>
 			<div class="flex items-center gap-1 text-[10px] text-slate-500 truncate">
 				<span class="w-3.5 h-3.5 rounded-full bg-[#0184F3] text-white inline-flex items-center justify-center text-[8px] font-bold shrink-0">✓</span>
