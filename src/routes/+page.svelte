@@ -19,30 +19,11 @@
 	});
 
 	const heroSlides = [
-		{
-			badge: 'PROMO SPESIAL · HEMATDIGITAL',
-			title: 'Diskon 15% Semua Game & PPOB',
-			sub: 'Bayar via Xendit QRIS 0.7%, E-Wallet, atau Virtual Account. Proses otomatis < 30 detik.',
-			img: '/assets/hero-discount.webp',
-			cta: 'Pakai HEMATDIGITAL',
-			action: 'promo' as const
-		},
-		{
-			badge: 'MOBILE LEGENDS · TERLARIS',
-			title: 'Weekly Diamond Pass & 86–2195 Diamonds',
-			sub: 'Top up resmi Moonton 24/7. Harga transparan tanpa biaya tersembunyi.',
-			img: '/assets/hero-mlbb.webp',
-			cta: 'Top Up MLBB',
-			href: '/topup/mobile-legends'
-		},
-		{
-			badge: 'VALORANT · RIOT GAMES',
-			title: 'Valorant Points Instan 475–11.000 VP',
-			sub: 'Langsung masuk ke akun Riot ID kamu dalam hitungan detik.',
-			img: '/assets/valorant.jpg',
-			cta: 'Top Up Valorant',
-			href: '/topup/valorant'
-		}
+		{ title: 'Top Up Game Lebih Mudah', img: '/assets/banners/banner-topup.webp', href: '/topup/mlbb' },
+		{ title: 'Flash Sale Top Up Hemat', img: '/assets/banners/banner-flashsale.webp', href: '/search' },
+		{ title: 'Bayar Tagihan Tanpa Ribet', img: '/assets/banners/banner-ppob.webp', href: '/ppob' },
+		{ title: 'Bonus Spesial Member Baru', img: '/assets/banners/banner-member.webp', href: '/login' },
+		{ title: 'Jadi Juara Top Up Dulu', img: '/assets/banners/banner-tournament.webp', href: '/topup/mlbb' }
 	];
 
 	const slide = $derived(heroSlides[heroSlide]);
@@ -73,36 +54,10 @@
 <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
 	<!-- 1. Blibli-Style Hero Carousel -->
 	<section class="relative">
-		<div class="relative rounded-2xl overflow-hidden h-52 sm:h-72 bg-[#0047B3] shadow-md border border-slate-200/80">
-			<LazyImage src={slide.img} alt={slide.title} eager class="absolute inset-0 w-full h-full" />
-			<div class="absolute inset-0 bg-gradient-to-r from-[#003E9E]/75 via-[#0066E5]/35 to-transparent"></div>
-			<div class="relative z-10 h-full p-6 sm:p-10 flex flex-col justify-between text-white max-w-2xl">
-				<span class="w-fit px-3 py-1 rounded-full bg-white text-[#0066E5] text-[11px] font-extrabold tracking-wide shadow-xs">
-					{slide.badge}
-				</span>
-				<div class="space-y-2">
-					<h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">{slide.title}</h1>
-					<p class="text-xs sm:text-sm text-blue-100 max-w-lg">{slide.sub}</p>
-					<div class="pt-1">
-						{#if slide.action === 'promo'}
-							<button
-								type="button"
-								onclick={() => openCheckout('prod_mlbb_86', 'HEMATDIGITAL')}
-								class="px-5 py-2 rounded-full bg-[#FFB800] hover:bg-[#F5A800] text-slate-900 font-extrabold text-xs cursor-pointer transition shadow-sm"
-							>
-								{slide.cta}
-							</button>
-						{:else}
-							<a
-								href={slide.href}
-								class="inline-block px-5 py-2 rounded-full bg-white hover:bg-blue-50 text-[#0066E5] font-extrabold text-xs transition shadow-sm"
-							>
-								{slide.cta}
-							</a>
-						{/if}
-					</div>
-				</div>
-			</div>
+		<div class="relative rounded-2xl overflow-hidden aspect-[16/7] sm:aspect-[16/6] bg-[#01204F] shadow-md">
+			<a href={slide.href} class="block w-full h-full">
+				<img src={slide.img} alt={slide.title} class="w-full h-full object-cover object-center" />
+			</a>
 
 			<!-- Prev / Next circular buttons -->
 			<button
@@ -141,7 +96,7 @@
 		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>100% Resmi &amp; Legal</span>
 		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Auto-Refund &gt;15 Menit</span>
 		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Proses Instan 24/7</span>
-		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Pembayaran Aman Xendit</span>
+		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Pembayaran Aman Mayar</span>
 	</section>
 
 	<!-- 3. Horizontal Category Icon Rail (Blibli-style, no default scrollbar) -->
