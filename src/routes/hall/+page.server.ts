@@ -1,73 +1,82 @@
-import { fail } from '@sveltejs/kit';
-import { addHallThread, checkRateLimit } from '$lib/server/domain';
-import { mutateDb, readDb } from '$lib/server/jsonDb';
+import { fail, redirect } from '@sveltejs/kit';
+import { getServiceSupabase } from '$lib/server/supabaseAdmin';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const game = url.searchParams.get('game') ?? 'Semua';
 	const sort = url.searchParams.get('sort') ?? 'terbaru';
-	const db = readDb();
-	let threads = db.hallThreads.filter((t) => !t.hidden && (game === 'Semua' || t.game === game));
-	if (sort === 'populer') threads = [...threads].sort((a, b) => b.votes - a.votes);
-	if (sort === 'ramai') threads = [...threads].sort((a, b) => b.comments.length - a.comments.length);
-	return { threads, game, sort };
+	const sb = getServiceSupabase();
+	if (!sb) return { game, sort, threads: [] };
+
+	let query = sb
+		.from('hall_threads')
+		.select('id, game, tags, author, title, body, media_url, votes, hidden, created_at')
+		.eq('hidden', false)
+		.limit(50);
+	if (game !== 'Semua') query = query.eq('game', game);
+	query = sort === 'populer' ? query.order('votes', { ascending: false }) : query.order('created_at', { ascending: false });
+
+	const { data } = await query;
+	const threads = (data ?? []).map((t) => ({
+		id: t.id,
+		game: t.game,
+		tags: t.tags ?? [],
+		author: t.author,
+		title: t.title,
+		body: t.body,
+		mediaUrl: t.media_url ?? undefined,
+		votes: t.votes ?? 0,
+		comments: [] as { id: string }[],
+		createdAt: t.created_at
+	}));
+	return { game, sort, threads };
 };
 
-async function parseMediaFile(file: FormDataEntryValue | null): Promise<{ url?: string; error?: string }> {
-	if (!(file instanceof File) || file.size === 0) return {};
-	if (file.size > 5 * 1024 * 1024) return { error: 'Ukuran gambar maksimal 5 MB.' };
-	if (!file.type.startsWith('image/')) return { error: 'File harus berupa gambar.' };
-	const buf = Buffer.from(await file.arrayBuffer());
-	return { url: `data:${file.type};base64,${buf.toString('base64')}` };
-}
-
-function attachMedia(threadId: string, url?: string): void {
-	if (!url) return;
-	mutateDb((db) => {
-		const t = db.hallThreads.find((x) => x.id === threadId);
-		if (t) t.mediaUrl = url;
-	});
-}
-
-function field(fd: FormData, key: string, fallback = ''): string {
-	return String(fd.get(key) ?? fallback).trim();
+function parseThreadForm(f: FormData) {
+	return {
+		game: String(f.get('game') ?? 'Mobile Legends').trim(),
+		title: String(f.get('title') ?? '').trim().slice(0, 140),
+		body: String(f.get('body') ?? '').trim().slice(0, 2000)
+	};
 }
 
 export const actions: Actions = {
-	create: async ({ request }) => {
-		const fd = await request.formData();
-		const title = field(fd, 'title');
-		const body = field(fd, 'body');
-		const game = field(fd, 'game', 'Mobile Legends');
-		if (!title || !body) return fail(400, { error: 'Judul dan isi wajib diisi.' });
-		const media = await parseMediaFile(fd.get('media'));
-		if (media.error) return fail(400, { error: media.error });
-		try {
-			const thread = addHallThread({ game, title, body, tags: [game.toLowerCase()], author: 'dinda' });
-			attachMedia(thread.id, media.url);
-			return { created: true };
-		} catch (e) {
-			return fail(429, { error: e instanceof Error ? e.message : 'Rate limit' });
+	create: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/login?next=/hall');
+		const sb = getServiceSupabase();
+		if (!sb) return fail(503, { error: 'Database belum terhubung.' });
+
+		const thread = parseThreadForm(await request.formData());
+		if (!thread.title || !thread.body) return fail(400, { error: 'Judul dan isi thread wajib diisi.' });
+
+		const author = locals.profile?.handle ?? 'gamer';
+		const id = `thr_${Date.now().toString(36)}`;
+		const { error } = await sb.from('hall_threads').insert({ id, author, ...thread });
+		return error ? fail(400, { error: error.message }) : { ok: true };
+	},
+	vote: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/login?next=/hall');
+		const sb = getServiceSupabase();
+		if (!sb) return fail(503, { error: 'Database belum terhubung.' });
+
+		const f = await request.formData();
+		const id = String(f.get('id') ?? '');
+		const delta = Number(f.get('delta') ?? 1) >= 0 ? 1 : -1;
+		const { data: cur } = await sb.from('hall_threads').select('votes').eq('id', id).maybeSingle();
+		if (!cur) return fail(404, { error: 'Thread tidak ditemukan.' });
+		await sb.from('hall_threads').update({ votes: (cur.votes ?? 0) + delta }).eq('id', id);
+		return { ok: true };
+	},
+	report: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/login?next=/hall');
+		const sb = getServiceSupabase();
+		if (!sb) return fail(503, { error: 'Database belum terhubung.' });
+		const id = String((await request.formData()).get('id') ?? '');
+		const { data: cur } = await sb.from('hall_threads').select('reports').eq('id', id).maybeSingle();
+		if (cur) {
+			const reports = [...(cur.reports ?? []), locals.user.id];
+			await sb.from('hall_threads').update({ reports }).eq('id', id);
 		}
-	},
-	vote: async ({ request }) => {
-		if (!checkRateLimit('vote:dinda', 60, 3_600_000)) return fail(429, { error: 'Batas 60 vote/jam' });
-		const fd = await request.formData();
-		const id = String(fd.get('id') ?? '');
-		const delta = Number(fd.get('delta') ?? 1) >= 0 ? 1 : -1;
-		mutateDb((db) => {
-			const t = db.hallThreads.find((x) => x.id === id);
-			if (t) t.votes += delta;
-		});
-		return { voted: true };
-	},
-	report: async ({ request }) => {
-		const fd = await request.formData();
-		const id = String(fd.get('id') ?? '');
-		mutateDb((db) => {
-			const t = db.hallThreads.find((x) => x.id === id);
-			if (t) t.reports.push('Dilaporkan oleh pengguna');
-		});
-		return { reported: true };
+		return { ok: true };
 	}
 };

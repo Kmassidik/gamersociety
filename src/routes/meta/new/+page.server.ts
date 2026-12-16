@@ -1,31 +1,36 @@
-import { redirect } from '@sveltejs/kit';
-import { addMetaBuild } from '$lib/server/domain';
+import { fail, redirect } from '@sveltejs/kit';
+import { getServiceSupabase } from '$lib/server/supabaseAdmin';
 import type { Actions } from './$types';
 
-function formVal(fd: FormData, key: string, fallback: string): string {
-	return String(fd.get(key) ?? fallback).trim() || fallback;
+function parseMetaForm(f: FormData) {
+	const tierRaw = String(f.get('tier') ?? 'S').trim();
+	return {
+		game: String(f.get('game') ?? 'Mobile Legends').trim(),
+		patch: String(f.get('patch') ?? '1.9.32').trim(),
+		role: String(f.get('role') ?? 'Gold Lane').trim(),
+		tier: ['S+', 'S', 'A', 'B'].includes(tierRaw) ? tierRaw : 'S',
+		title: String(f.get('title') ?? '').trim().slice(0, 140),
+		equipment: String(f.get('equipment') ?? '')
+			.split(',')
+			.map((s) => s.trim())
+			.filter(Boolean)
+			.slice(0, 6)
+	};
 }
 
 export const actions: Actions = {
-	submit: async ({ request }) => {
-		const fd = await request.formData();
-		const equipment = [1, 2, 3, 4, 5, 6].map((i) => formVal(fd, `slot${i}`, `Item ${i}`));
-		addMetaBuild({
-			game: formVal(fd, 'game', 'Mobile Legends'),
-			patch: formVal(fd, 'patch', '1.9.32'),
-			mode: formVal(fd, 'mode', 'Ranked'),
-			role: formVal(fd, 'role', 'Jungler'),
-			rankRange: formVal(fd, 'rankRange', 'Mythic+'),
-			tier: 'S',
-			winRatePct: 54.0,
-			sampleMatches: 100,
-			source: 'Kontribusi Komunitas',
-			title: formVal(fd, 'title', 'Build Baru'),
-			equipment,
-			spell: formVal(fd, 'spell', 'Retribution'),
-			emblem: formVal(fd, 'emblem', 'Assassin'),
-			author: 'dinda'
-		});
-		redirect(303, '/admin');
+	default: async ({ request, locals }) => {
+		if (!locals.user) redirect(303, '/login?next=/meta/new');
+		const sb = getServiceSupabase();
+		if (!sb) return fail(503, { error: 'Database belum terhubung.' });
+
+		const build = parseMetaForm(await request.formData());
+		if (!build.title) return fail(400, { error: 'Judul Meta Build wajib diisi.' });
+
+		const id = `meta_${Date.now().toString(36)}`;
+		const author = locals.profile?.handle ?? 'gamer';
+		const { error } = await sb.from('meta_builds').insert({ id, author, status: 'published', ...build });
+		if (error) return fail(400, { error: error.message });
+		redirect(303, '/meta');
 	}
 };
