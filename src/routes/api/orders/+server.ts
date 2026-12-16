@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { createOrder } from '$lib/server/domain';
-import { createXenditInvoice } from '$lib/server/integrations/xendit';
+import { createMayarInvoice, isMayarConfigured } from '$lib/server/integrations/mayar';
 import type { RequestHandler } from './$types';
 
 const Schema = z.object({
@@ -15,28 +15,28 @@ const Schema = z.object({
 	idempotencyKey: z.string().max(128).optional()
 });
 
-export const POST: RequestHandler = async ({ request, locals, getClientAddress, url }) => {
+async function maybeCreateMayarLink(
+	order: { id: string; totalPrice: number; productName: string },
+	email?: string
+): Promise<string | undefined> {
+	if (!isMayarConfigured() || process.env.MAYAR_DRY_RUN === 'true') return undefined;
+	const safeEmail = email || 'buyer@gamersociety.id';
+	const inv = await createMayarInvoice({
+		externalId: order.id,
+		amountIdr: order.totalPrice,
+		description: order.productName,
+		customerName: safeEmail.split('@')[0] || 'GamerSociety Buyer',
+		customerEmail: safeEmail
+	});
+	return inv.link;
+}
+
+export const POST: RequestHandler = async ({ request, locals, getClientAddress }) => {
 	try {
 		const parsed = Schema.parse(await request.json());
-		const order = createOrder({
-			...parsed,
-			userId: locals.user?.id,
-			clientIp: getClientAddress()
-		});
-
-		let invoiceUrl: string | undefined;
-		if (process.env.XENDIT_SECRET_KEY && process.env.XENDIT_DRY_RUN !== 'true') {
-			const inv = await createXenditInvoice({
-				externalId: order.id,
-				amount: order.totalPrice,
-				description: order.productName,
-				successRedirectUrl: `${url.origin}/orders/${order.id}`,
-				failureRedirectUrl: `${url.origin}/orders/${order.id}`
-			});
-			invoiceUrl = inv.invoiceUrl;
-		}
-
-		return json({ order, invoiceUrl });
+		const order = createOrder({ ...parsed, userId: locals.user?.id, clientIp: getClientAddress() });
+		const paymentLink = await maybeCreateMayarLink(order, locals.user?.email ?? parsed.buyerContact);
+		return json({ order, paymentLink });
 	} catch (err) {
 		return json({ error: err instanceof Error ? err.message : 'Gagal membuat pesanan' }, { status: 400 });
 	}
