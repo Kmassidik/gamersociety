@@ -12,10 +12,9 @@
 	const isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname.startsWith('/login/'));
 
 	const navItems = [
-		{ href: '/', label: 'Top Up', match: (p: string) => p === '/' || p.startsWith('/topup') },
-		{ href: '/ppob', label: 'PPOB', match: (p: string) => p.startsWith('/ppob') },
-		{ href: '/hall', label: 'Hall', match: (p: string) => p.startsWith('/hall') },
-		{ href: '/meta', label: 'Meta', match: (p: string) => p.startsWith('/meta') },
+		{ href: '/', label: 'Top Up & PPOB', match: (p: string) => p === '/' || p.startsWith('/topup') || p.startsWith('/ppob') },
+		{ href: '/hall', label: 'Hall Komunitas', match: (p: string) => p.startsWith('/hall') },
+		{ href: '/meta', label: 'Meta & Build', match: (p: string) => p.startsWith('/meta') },
 		{ href: '/affiliate', label: 'Affiliate', match: (p: string) => p.startsWith('/affiliate') },
 		{ href: '/creator/commissions', label: 'Kreator', match: (p: string) => p.startsWith('/creator') }
 	];
@@ -247,8 +246,8 @@
 					<div class="text-slate-400">Pembayaran Resmi Mayar · Proses Otomatis 24/7</div>
 				</div>
 				<div class="flex flex-wrap gap-5">
-					<a href="/ppob" class="hover:text-white">PPOB</a>
-					<a href="/hall" class="hover:text-white">Hall Komunitas</a>
+					<a href="/hall" class="hover:text-white font-semibold text-[#03E2FB]">Hall Komunitas</a>
+					<a href="/meta" class="hover:text-white font-semibold text-[#03E2FB]">Meta &amp; Build</a>
 					<a href="/meta/leaderboard" class="hover:text-white">Leaderboard</a>
 					<a href="/creator/pro" class="hover:text-white">Kreator Pro</a>
 				</div>

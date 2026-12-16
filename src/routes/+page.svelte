@@ -99,6 +99,50 @@
 		<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0184F3]"></span>Pembayaran Aman Mayar</span>
 	</section>
 
+	<!-- 2.5. Dominant Hall Komunitas & Meta Build Feature Spotlight -->
+	<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		<a
+			href="/hall"
+			class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#01204F] via-[#063273] to-[#0284C7] p-6 text-white shadow-md hover:shadow-lg transition flex flex-col justify-between gap-4"
+		>
+			<div class="space-y-2">
+				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#03E2FB]/20 border border-[#03E2FB]/40 text-[#03E2FB] text-[10px] font-extrabold uppercase tracking-wider">
+					Komunitas Gamer
+				</span>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Hall Komunitas</h2>
+				<p class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+					Diskusi taktik, cari party mabar, dan berbagi pengalaman game bareng komunitas GamerSociety.
+				</p>
+			</div>
+			<div class="flex items-center justify-between pt-2 border-t border-white/15">
+				<span class="text-xs font-extrabold text-[#03E2FB] group-hover:translate-x-1 transition-transform">
+					Masuk Hall Komunitas →
+				</span>
+				<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10">Gratis Gabung</span>
+			</div>
+		</a>
+
+		<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#4F46E5] p-6 text-white shadow-md hover:shadow-lg transition flex flex-col justify-between gap-4">
+			<div class="space-y-2">
+				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFB800]/20 border border-[#FFB800]/50 text-[#FFB800] text-[10px] font-extrabold uppercase tracking-wider">
+					Patch Terbaru
+				</span>
+				<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Meta &amp; Build Pro</h2>
+				<p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+					Cek tier list hero terkuat, win rate, dan susunan 6-slot equipment terverifikasi untuk push rank.
+				</p>
+			</div>
+			<div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/15">
+				<a href="/meta" class="px-4 py-2 rounded-xl bg-[#FFB800] hover:bg-[#F5A800] text-slate-900 text-xs font-extrabold transition">
+					Lihat Meta &amp; Build →
+				</a>
+				<a href="/meta/leaderboard" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
+					Leaderboard
+				</a>
+			</div>
+		</div>
+	</section>
+
 	<!-- 3. Horizontal Category Icon Rail (Blibli-style, no default scrollbar) -->
 	<section class="relative bg-white border border-slate-200/80 rounded-2xl p-2 shadow-xs">
 		<div bind:this={railEl} class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-12 scroll-smooth">
