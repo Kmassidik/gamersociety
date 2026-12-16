@@ -412,12 +412,39 @@ function getDbPath(): string {
 	return cachedPath;
 }
 
+function createEmptyDatabase(): JsonDatabase {
+	return {
+		providers: [],
+		games: [],
+		products: [],
+		promoCodes: [],
+		orders: [],
+		affiliates: [],
+		affiliateDaily: [],
+		commissionLedger: [],
+		payoutAccounts: [],
+		withdrawals: [],
+		hallThreads: [],
+		metaBuilds: [],
+		creatorVideos: [],
+		profile: {
+			handle: '',
+			name: '',
+			bio: '',
+			favoriteGames: [],
+			socialLinks: {},
+			sessions: []
+		},
+		users: []
+	};
+}
+
 export function readDb(): JsonDatabase {
 	const file = getDbPath();
 	if (!existsSync(file)) {
-		const seed = createSeedDatabase();
-		writeDb(seed);
-		return seed;
+		const initial = process.env.NODE_ENV === 'production' ? createEmptyDatabase() : createSeedDatabase();
+		writeDb(initial);
+		return initial;
 	}
 	return JSON.parse(readFileSync(file, 'utf8')) as JsonDatabase;
 }
