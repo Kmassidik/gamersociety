@@ -135,12 +135,37 @@
 
 			<div class="flex items-center gap-2 shrink-0 text-xs">
 				{#if data.user}
-					<a href="/settings" class="px-3.5 py-1.5 rounded-full border border-white/60 text-white font-bold hover:bg-white/10 transition hidden sm:inline">
-						{data.user.name}
+					<a
+						href="/settings"
+						title={data.user.name}
+						aria-label={`Profil ${data.user.name}`}
+						class="w-9 h-9 rounded-full border-2 border-[#03E2FB]/80 overflow-hidden bg-white/15 flex items-center justify-center hover:scale-105 transition shrink-0"
+					>
+						{#if data.user.avatarUrl}
+							<img
+								src={data.user.avatarUrl}
+								alt={data.user.name}
+								referrerpolicy="no-referrer"
+								class="w-full h-full object-cover"
+							/>
+						{:else}
+							<span class="text-xs font-extrabold text-white uppercase">
+								{data.user.name.slice(0, 2)}
+							</span>
+						{/if}
 					</a>
 					<form method="POST" action="/auth/logout">
-						<button type="submit" class="px-4 py-1.5 rounded-full bg-white text-[#01204F] font-bold hover:bg-blue-50 transition shadow-xs cursor-pointer">
-							Keluar
+						<button
+							type="submit"
+							title="Keluar"
+							aria-label="Keluar"
+							class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white flex items-center justify-center transition cursor-pointer"
+						>
+							<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+								<polyline points="16 17 21 12 16 7" />
+								<line x1="21" y1="12" x2="9" y2="12" />
+							</svg>
 						</button>
 					</form>
 				{:else}
