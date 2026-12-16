@@ -173,7 +173,7 @@
 								<a href="/settings" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
 									Akun Saya
 								</a>
-								<a href="/settings#orders" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
+								<a href="/settings?tab=orders" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
 									Pesanan Saya
 								</a>
 								<a href="/creator/commissions" onclick={() => (userMenuOpen = false)} class="block px-3.5 py-2 text-xs font-semibold hover:bg-slate-50">
