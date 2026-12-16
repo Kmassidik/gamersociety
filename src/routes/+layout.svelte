@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import AiChatWidget from '$lib/components/AiChatWidget.svelte';
+	import { i18n } from '$lib/i18n.svelte';
 	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
 
@@ -11,13 +12,13 @@
 	let userMenuOpen = $state(false);
 	const isAuthPage = $derived(page.url.pathname === '/login' || page.url.pathname.startsWith('/login/'));
 
-	const navItems = [
-		{ href: '/', label: 'Top Up & PPOB', match: (p: string) => p === '/' || p.startsWith('/topup') || p.startsWith('/ppob') },
-		{ href: '/hall', label: 'Hall Komunitas', match: (p: string) => p.startsWith('/hall') },
-		{ href: '/meta', label: 'Meta & Build', match: (p: string) => p.startsWith('/meta') },
-		{ href: '/affiliate', label: 'Affiliate', match: (p: string) => p.startsWith('/affiliate') },
-		{ href: '/creator/commissions', label: 'Kreator', match: (p: string) => p.startsWith('/creator') }
-	];
+	const navItems = $derived([
+		{ href: '/', label: i18n.t('nav_topup'), match: (p: string) => p === '/' || p.startsWith('/topup') || p.startsWith('/ppob') },
+		{ href: '/hall', label: i18n.t('nav_hall'), match: (p: string) => p.startsWith('/hall') },
+		{ href: '/meta', label: i18n.t('nav_meta'), match: (p: string) => p.startsWith('/meta') },
+		{ href: '/affiliate', label: i18n.t('nav_affiliate'), match: (p: string) => p.startsWith('/affiliate') },
+		{ href: '/creator/commissions', label: i18n.t('nav_creator'), match: (p: string) => p.startsWith('/creator') }
+	]);
 
 	function submitHeaderSearch(e: SubmitEvent) {
 		e.preventDefault();
@@ -120,7 +121,7 @@
 				<input
 					bind:value={headerQuery}
 					type="search"
-					placeholder="Cari game, diamond, pulsa, token PLN, atau meta..."
+					placeholder={i18n.t('search_placeholder')}
 					class="w-full bg-transparent text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
 				/>
 				<button
@@ -136,6 +137,18 @@
 			</form>
 
 			<div class="flex items-center gap-2 shrink-0 text-xs">
+				<button
+					type="button"
+					onclick={() => i18n.toggle()}
+					title={i18n.locale === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
+					class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold flex items-center gap-1 transition cursor-pointer"
+				>
+					<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<circle cx="12" cy="12" r="10" />
+						<path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+					</svg>
+					<span>{i18n.locale.toUpperCase()}</span>
+				</button>
 				{#if data.user}
 					<div class="relative">
 						<button
