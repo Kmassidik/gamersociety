@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { applyXenditWebhook } from '$lib/server/domain';
+import { markOrderPaidInSupabase } from '$lib/server/repositories/supabaseCatalog';
 import {
 	getMayarTransaction,
 	isMayarConfigured,
@@ -56,6 +57,7 @@ async function settleMayarBody(body: MayarWebhookBody) {
 	if (!externalId) return { ok: true, ignored: true };
 
 	const res = applyXenditWebhook(externalId, txId, amount);
+	await markOrderPaidInSupabase(externalId, txId);
 	return { ok: true, triggered: res.triggered, orderStatus: res.order.status };
 }
 

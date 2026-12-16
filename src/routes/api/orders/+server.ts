@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { createOrder } from '$lib/server/domain';
 import { createMayarInvoice, isMayarConfigured } from '$lib/server/integrations/mayar';
+import { persistOrderToSupabase } from '$lib/server/repositories/supabaseCatalog';
 import type { RequestHandler } from './$types';
 
 const Schema = z.object({
@@ -36,6 +37,7 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 		const parsed = Schema.parse(await request.json());
 		const order = createOrder({ ...parsed, userId: locals.user?.id, clientIp: getClientAddress() });
 		const paymentLink = await maybeCreateMayarLink(order, locals.user?.email ?? parsed.buyerContact);
+		await persistOrderToSupabase(order, paymentLink);
 		return json({ order, paymentLink });
 	} catch (err) {
 		return json({ error: err instanceof Error ? err.message : 'Gagal membuat pesanan' }, { status: 400 });
