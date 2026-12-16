@@ -62,15 +62,15 @@
 				type="button"
 				onclick={() => stepSlide(-1)}
 				aria-label="Slide sebelumnya"
-				class="hidden md:block w-[10%] shrink-0 rounded-2xl overflow-hidden opacity-85 hover:opacity-100 transition cursor-pointer bg-[#0073FF]"
+				class="hidden md:block flex-1 min-w-0 rounded-2xl overflow-hidden opacity-85 hover:opacity-100 transition cursor-pointer bg-[#0073FF]"
 			>
 				<img src={prevSlide.img} alt={prevSlide.title} class="w-full h-full object-cover object-right" />
 			</button>
 
-			<!-- Center active 16:9 slide -->
-			<div class="relative flex-1 rounded-2xl overflow-hidden aspect-[16/9] max-h-[420px] bg-[#0073FF] shadow-md">
+			<!-- Center active exact 16:9 slide (zero crop) -->
+			<div class="relative w-full md:w-[740px] lg:w-[820px] shrink-0 rounded-2xl overflow-hidden aspect-[16/9] bg-[#0073FF] shadow-md">
 				<a href={slide.href} class="block w-full h-full">
-					<img src={slide.img} alt={slide.title} class="w-full h-full object-cover object-center" />
+					<img src={slide.img} alt={slide.title} class="w-full h-full object-contain" />
 				</a>
 
 				<!-- Prev / Next circular buttons -->
@@ -109,7 +109,7 @@
 				type="button"
 				onclick={() => stepSlide(1)}
 				aria-label="Slide berikutnya"
-				class="hidden md:block w-[10%] shrink-0 rounded-2xl overflow-hidden opacity-85 hover:opacity-100 transition cursor-pointer bg-[#0073FF]"
+				class="hidden md:block flex-1 min-w-0 rounded-2xl overflow-hidden opacity-85 hover:opacity-100 transition cursor-pointer bg-[#0073FF]"
 			>
 				<img src={nextSlide.img} alt={nextSlide.title} class="w-full h-full object-cover object-left" />
 			</button>
