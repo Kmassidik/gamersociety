@@ -54,6 +54,10 @@
 						</form>
 					</div>
 				</div>
+			{:else}
+				<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+					Belum ada thread diskusi. Jadilah yang pertama membuat thread!
+				</div>
 			{/each}
 		</div>
 		<Pagination totalItems={data.threads.length} {pageSize} bind:currentPage />

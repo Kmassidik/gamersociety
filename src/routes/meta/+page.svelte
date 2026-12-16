@@ -60,6 +60,10 @@
 					</form>
 				</div>
 			</div>
+		{:else}
+			<div class="md:col-span-2 bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+				Belum ada Meta &amp; Build yang dipublikasikan.
+			</div>
 		{/each}
 	</div>
 	<Pagination totalItems={data.builds.length} {pageSize} bind:currentPage />
